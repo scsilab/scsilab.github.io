@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102650">
+  <meta name="description" content="Explore SCSI Lab’s work in reference-based city generation, supraglacial lake mapping and human mobility prediction.">
   <title>Geo AI · Research · SCSI Lab</title>
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg?v=blue-1">
   <link rel="stylesheet" href="../assets/site.css?v=restored-1">
+  <link rel="stylesheet" href="../assets/geo-ai.css?v=6">
   <script src="../assets/site.js" defer></script>
+  <script src="../assets/geo-ai-preview.js?v=3" defer></script>
 </head>
 <body data-page="research">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -39,32 +42,163 @@
     </div>
   </header>
   <div class="container research-detail">
-    <section class="research-objective" aria-labelledby="objective-1">
-      <h2 id="objective-1"><span class="objective-number">Research Objective 1</span> Sample</h2>
-      <figure class="objective-figure">
-        <!-- Replace this placeholder with the objective image and its alt text. -->
-        <div class="sample-image" role="img" aria-label="Sample research figure"><span aria-hidden="true">Sample</span></div>
-      </figure>
+    <section class="research-objective" id="repcity" aria-labelledby="objective-1">
+      <h2 id="objective-1"><span class="objective-number">Research Objective 1</span> Urban Generative Modeling</h2>
+      <div class="platform-heading">
+        <h3>Learning to generate urban building layouts</h3>
+        <button id="platform-playback" type="button" aria-controls="city-preview" hidden>Play previews</button>
+      </div>
+      <div class="platform-clips">
+        <figure>
+          <video class="city-preview" id="city-preview" controls muted loop playsinline preload="none" width="1152" height="720"
+                 poster="../assets/media/geo-ai/changcheon-poster.webp" aria-labelledby="changcheon-caption">
+            <source src="../assets/media/geo-ai/changcheon.mp4" type="video/mp4">
+            <a href="../assets/media/geo-ai/changcheon.mp4">Open the Changcheon-dong video</a>
+          </video>
+          <figcaption id="changcheon-caption"><h4>Observed and generated building layouts in Changcheon-dong, Seoul</h4></figcaption>
+        </figure>
+        <div class="urban-experiments">
+          <figure>
+            <figcaption><h4>(a) Varying the number of buildings</h4></figcaption>
+            <div class="count-layouts">
+              <figure>
+                <img src="../assets/media/geo-ai/seoul-3707-6.webp" width="600" height="344" alt="Layout with 6 building footprints inside the same Seoul block.">
+                <figcaption>6 buildings</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/media/geo-ai/seoul-3707-12.webp" width="600" height="344" alt="Layout with 12 building footprints inside the same Seoul block.">
+                <figcaption>12 buildings</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/media/geo-ai/seoul-3707-18.webp" width="600" height="344" alt="Layout with 18 building footprints inside the same Seoul block.">
+                <figcaption>18 buildings</figcaption>
+              </figure>
+            </div>
+          </figure>
+          <figure>
+            <figcaption><h4>(b) Changing land use and urban context</h4></figcaption>
+            <div class="condition-layouts">
+              <figure>
+                <img src="../assets/media/geo-ai/seoul-15918-original.webp" width="764" height="442" loading="lazy" alt="Generated layout of Seoul plot 15918 with 0 commercial buildings.">
+                <figcaption>Original<small>0 of 10</small></figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/media/geo-ai/seoul-15918-land-use.webp" width="764" height="442" loading="lazy" alt="Generated layout of Seoul plot 15918 with 1 commercial building.">
+                <figcaption>Land use only<small>1 of 10</small></figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/media/geo-ai/seoul-15918-hgt.webp" width="764" height="442" loading="lazy" alt="Generated layout of Seoul plot 15918 with 5 commercial buildings.">
+                <figcaption>HGT only<small>5 of 10</small></figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/media/geo-ai/seoul-15918-joint.webp" width="764" height="442" loading="lazy" alt="Generated layout of Seoul plot 15918 with 7 commercial buildings.">
+                <figcaption>Joint<small>7 of 10</small></figcaption>
+              </figure>
+            </div>
+            <p class="experiment-note">Each count is the number of commercial buildings in one generated layout. The HGT input encodes the urban context of a reference plot.</p>
+          </figure>
+          <ul class="figure-key" aria-label="Building use">
+            <li><i class="multi-family" aria-hidden="true"></i>Multi-family residential</li>
+            <li><i class="low-rise" aria-hidden="true"></i>Low-rise residential</li>
+            <li><i class="commercial" aria-hidden="true"></i>Commercial</li>
+          </ul>
+        </div>
+      </div>
       <div class="objective-summary">
         <h3>Research summary</h3>
-        <!-- Replace this placeholder paragraph with a short summary. -->
-        <p class="summary-sample"><span class="sample">Sample</span></p>
+        <p>We train a generative model on observed building layouts. The model uses a plot’s shape, land use, and urban context to place a requested number of buildings and generate their footprints, uses, and heights.</p>
       </div>
     </section>
-    <section class="research-objective" aria-labelledby="objective-2">
-      <h2 id="objective-2"><span class="objective-number">Research Objective 2</span> Sample</h2>
-      <figure class="objective-figure">
-        <!-- Replace this placeholder with the objective image and its alt text. -->
-        <div class="sample-image" role="img" aria-label="Sample research figure"><span aria-hidden="true">Sample</span></div>
-      </figure>
+
+    <section class="research-objective" id="supraglacial-lakes" aria-labelledby="objective-2">
+      <h2 id="objective-2"><span class="objective-number">Research Objective 2</span> AI for Remote Sensing</h2>
+      <div class="platform-heading">
+        <h3>Mapping supraglacial lakes from satellite imagery</h3>
+      </div>
+      <div class="platform-clips lake-examples">
+        <figure>
+          <a class="diagram" href="../assets/media/geo-ai/lake-architecture.webp" aria-label="Enlarge the lake segmentation model diagram">
+            <img src="../assets/media/geo-ai/lake-architecture.webp" width="940" height="419" loading="lazy" alt="A terrain encoder feeds water-flow information into several stages of the U-Net that processes the satellite image.">
+          </a>
+          <figcaption><h4>Combining satellite imagery and terrain data in a U-Net</h4></figcaption>
+        </figure>
+        <figure class="lake-results" aria-labelledby="lake-results-title">
+          <div class="lake-comparison">
+            <table aria-labelledby="lake-results-title">
+              <thead>
+                <tr>
+                  <th scope="col">Satellite RGB</th>
+                  <th scope="col">Reference mask</th>
+                  <th scope="col">RGB model</th>
+                  <th scope="col">RGB + terrain</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><img src="../assets/media/geo-ai/lake-a-rgb.webp" width="135" height="135" loading="lazy" alt="A dark lake crosses a mottled ice surface."></td>
+                  <td><img src="../assets/media/geo-ai/lake-a-reference.webp" width="135" height="135" loading="lazy" alt="The reference mask shows the angular outline of the lake."></td>
+                  <td><img src="../assets/media/geo-ai/lake-a-rgb-only.webp" width="135" height="135" loading="lazy" alt="False detections in red extend beyond its upper shore."></td>
+                  <td><img src="../assets/media/geo-ai/lake-a-film.webp" width="135" height="135" loading="lazy" alt="Small red patches remain near the lake."></td>
+                </tr>
+                <tr>
+                  <td><img src="../assets/media/geo-ai/lake-d-rgb.webp" width="135" height="135" loading="lazy" alt="A narrow lake lies below a textured patch of ice."></td>
+                  <td><img src="../assets/media/geo-ai/lake-d-reference.webp" width="135" height="135" loading="lazy" alt="The reference mask contains one long, narrow lake."></td>
+                  <td><img src="../assets/media/geo-ai/lake-d-rgb-only.webp" width="135" height="135" loading="lazy" alt="A large false detection in red appears above the lake."></td>
+                  <td><img src="../assets/media/geo-ai/lake-d-film.webp" width="135" height="135" loading="lazy" alt="The red patch is smaller, with some missed lake pixels in blue."></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="figure-key lake-key" aria-label="Model prediction colors">
+            <li><i class="hit" aria-hidden="true"></i>Correct lake</li>
+            <li><i class="extra" aria-hidden="true"></i>False detection</li>
+            <li><i class="miss" aria-hidden="true"></i>Missed lake</li>
+            <li><i class="background" aria-hidden="true"></i>Correct background</li>
+          </ul>
+          <figcaption><h4 id="lake-results-title">Lake boundaries predicted with and without terrain data</h4></figcaption>
+        </figure>
+      </div>
       <div class="objective-summary">
         <h3>Research summary</h3>
-        <!-- Replace this placeholder paragraph with a short summary. -->
-        <p class="summary-sample"><span class="sample">Sample</span></p>
+        <p>We developed a segmentation model that combines satellite imagery with information about how water flows over the ice to map the boundaries of supraglacial lakes.</p>
+      </div>
+    </section>
+
+    <section class="research-objective" id="citycondbert" aria-labelledby="objective-3">
+      <h2 id="objective-3"><span class="objective-number">Research Objective 3</span> Human Mobility Prediction</h2>
+      <div class="platform-heading">
+        <h3>Learning from individual travel histories</h3>
+      </div>
+      <div class="platform-clips mobility-figures">
+        <figure>
+          <a class="diagram" href="../assets/media/geo-ai/citycondbert-model.webp" aria-label="Enlarge the cross-city prediction model diagram">
+            <img src="../assets/media/geo-ai/citycondbert-model.webp" width="1832" height="1125" loading="lazy" alt="A shared sequence model uses city information to predict missing locations.">
+          </a>
+          <figcaption><h4>Adapting a shared prediction model to each city</h4></figcaption>
+        </figure>
+        <figure>
+          <a class="diagram" href="../assets/media/geo-ai/citycondbert-input.webp" aria-label="Enlarge the movement encoding diagram">
+            <img src="../assets/media/geo-ai/citycondbert-input.webp" width="2000" height="778" loading="lazy" alt="Each observation combines a grid location, day, time, weekday or weekend, and gap since the previous observation.">
+          </a>
+          <figcaption><h4>Encoding where and when a person travels</h4></figcaption>
+        </figure>
+      </div>
+      <div class="objective-summary">
+        <h3>Research summary</h3>
+        <p>We developed a model that learns each person’s movement patterns from their location history and predicts where they are likely to go.</p>
       </div>
     </section>
     <nav class="research-return" aria-label="Research navigation"><a class="text-link" href="../research.html#geo-ai">Back to research areas</a></nav>
   </div>
+  <dialog id="diagram-viewer" aria-labelledby="diagram-title">
+    <div class="diagram-toolbar">
+      <h2 id="diagram-title"></h2>
+      <button type="button" class="diagram-close" aria-label="Close diagram" autofocus>×</button>
+    </div>
+    <div class="diagram-viewport" tabindex="0" role="region" aria-labelledby="diagram-title">
+      <button type="button" class="diagram-dismiss" aria-label="Close enlarged diagram"></button>
+    </div>
+  </dialog>
 </main>
 <footer id="contact" class="site-footer" tabindex="-1" aria-labelledby="footer-contact">
   <div class="container footer-inner">

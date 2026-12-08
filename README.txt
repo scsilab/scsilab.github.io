@@ -38,7 +38,8 @@ GitHub Pages 배포 소스를 main 브랜치의 /(root)로 설정하면 main에 
 • 구성원을 추가할 때는 해당 그룹의 li 요소를 복사합니다. 카드의 data-profile 값과 연결된 template의 id를 서로 같은 새 값으로 지정해 주세요.
 • 홈 표지 왼쪽은 assets/images/hero-remote-sensing.webp, 오른쪽은 assets/images/hero-construction-sim.webp입니다. 두 그림 모두 1448 × 1086이며, 같은 폴더의 -small.webp 파일은 640 × 480입니다. 교체할 때 index.html의 대체 설명도 함께 확인합니다.
 • Research 목록에 표시되는 분야별 대표 그림은 Physical AI의 assets/images/research-sim/physical-ai.jpg (1600 × 800), 그리고 assets/images/research-art의 geo-ai.jpg, mapping-science.jpg, spatial-data-science.jpg (1280 × 640)입니다. 모바일에서는 가운데가 크게 보이므로 주요 피사체를 중앙에 둡니다.
-• research 폴더의 각 분야 페이지에는 연구 목표가 두 개씩 있습니다. research-objective 한 구역은 목표 번호와 제목(h2), 큰 그림(objective-figure), 짧은 요약(objective-summary) 순서입니다. h2의 번호 다음에 목표 제목을 입력하고, sample-image를 상대 경로와 대체 설명이 담긴 img로 교체합니다. 요약을 넣을 때는 summary-sample 문단을 새 p 요소로 바꿉니다. 목표를 추가하려면 구역을 복사한 뒤 목표 번호, h2의 id, section의 aria-labelledby를 함께 갱신합니다.
+• Geo AI의 세 연구 주제는 research/geo-ai.html, 전용 스타일은 assets/geo-ai.css, 영상 미리보기와 도식 확대 동작은 assets/geo-ai-preview.js, 그림과 영상은 assets/media/geo-ai에서 수정합니다. Research 목록의 Geo AI 카드 문구는 research.html에서 수정합니다.
+• Geo AI 이외의 research 분야 페이지에는 연구 목표가 두 개씩 있습니다. research-objective 한 구역은 목표 번호와 제목(h2), 큰 그림(objective-figure), 짧은 요약(objective-summary) 순서입니다. h2의 번호 다음에 목표 제목을 입력하고, sample-image를 상대 경로와 대체 설명이 담긴 img로 교체합니다. 요약을 넣을 때는 summary-sample 문단을 새 p 요소로 바꿉니다. 목표를 추가하려면 구역을 복사한 뒤 목표 번호, h2의 id, section의 aria-labelledby를 함께 갱신합니다.
 • 같은 이름으로 이미지 파일을 교체할 수 있습니다. 형식이나 이름을 바꾸면 해당 HTML의 img 요소에서 src와 대체 설명인 alt도 수정해 주세요.
 • 기본 배색은 네이비 헤더(#102650), 코발트 블루 링크(#2353b6), 옅은 블루 배경(#edf2fa)입니다. 공통 색상과 글꼴은 assets/site.css 상단의 :root에서, 메뉴 동작은 assets/site.js에서 수정합니다.
 • 홈 표지의 두 그림은 ImageGen으로 제작한 시뮬레이션 시안입니다. 데스크톱에서는 연구실 이름을 가운데 두고 두 그림을 양옆에 배치하며, 800px 이하에서는 가운데 제목 아래에 그림을 나란히 표시합니다.
