@@ -6,8 +6,8 @@ ZIP 파일의 압축을 모두 푼 뒤 scsi-lab-draft 폴더의 index.html을 �
 
 GitHub 공동 작업
 처음 한 번 공용 저장소를 복제합니다.
-  git clone https://github.com/SCSI-Lab/scsi-lab.github.io.git
-  cd scsi-lab.github.io
+  git clone https://github.com/Jiwandukong/jiwandukong.github.io.git
+  cd jiwandukong.github.io
 
 작업을 시작할 때 main의 최신 변경 사항을 받습니다.
   git switch main
@@ -16,7 +16,7 @@ GitHub 공동 작업
   git add people.html
   git commit -m "Update People page"
   git push origin main
-GitHub Pages 배포 소스를 main 브랜치의 /(root)로 설정하면 main에 반영된 파일이 https://scsi-lab.github.io/ 에 자동 배포됩니다.
+GitHub Pages 배포 소스를 main 브랜치의 /(root)로 설정하면 main에 반영된 파일이 https://jiwandukong.github.io/ 에 자동 배포됩니다.
 
 내용 수정
 • index.html에서 표지, 연구실 소개, 영상, 협력 기관, 최신 소식과 논문을 수정합니다.
