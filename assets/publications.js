@@ -77,11 +77,12 @@
     const names = new Set();
     if (!byline) return names;
     // Protect the comma between a surname and printed initials before splitting the byline.
-    const printed = byline.textContent.replace(/,\s*(?=\p{L}\.)/gu, '\t').split(/\s*(?:,|&)\s*/);
+    const printed = byline.textContent.replace(/(?<=[a-zÀ-ž]),\s*(?=\p{L}\.)/giu, '\t')
+      .split(/\s*(?:,|&|(?<=[가-힣])\.\s+(?=[가-힣]))\s*/u);
     const spellings = printed.map(name => name.replace('\t', ','));
-    if (byline.dataset.searchNames) spellings.push(...byline.dataset.searchNames.split(';'));
-    if (['Heo, J.', '허준'].includes(byline.querySelector('strong')?.textContent.trim())) {
-      spellings.push('Heo, Joon', '허준');
+    if (byline.dataset.authorSpelling) spellings.push(byline.dataset.authorSpelling);
+    for (const id of (byline.dataset.authorIds || '').split(/\s+/)) {
+      spellings.push(...(publicationAuthors[id] || []));
     }
 
     function add(value, full = false) {
@@ -98,6 +99,12 @@
       if (!given) {
         add(family, true);
         if (/[a-z]/.test(family)) family.split(' ').forEach(word => add(word));
+        continue;
+      }
+      if (korean.test(family) && korean.test(given)) {
+        add(family);
+        add(family + given, true);
+        add(given);
         continue;
       }
       add(family);
@@ -159,6 +166,11 @@
     const words = normalize(remaining.join(' ')).split(' ').filter(Boolean);
     const keywords = [];
     const people = [];
+    const phrase = words.join(' ');
+    const key = words.join('');
+    if (fullNames.has(key)) {
+      return { identifiers, keywords, people: [{ key, phrase: ' ' + phrase + ' ' }] };
+    }
     for (let start = 0; start < words.length;) {
       let name = '';
       let end = Math.min(words.length, start + Math.max(longestName, 3));
@@ -198,7 +210,12 @@
     return { identifiers, keywords, people };
   }
 
-  function matchesAuthor(authors, key, prefix) {
+  function authorTerm(key) {
+    const prefix = !knownNames.has(key) && /(?:[가-힣]{2,}|[a-z]{3,})$/u.test(key);
+    return { key, prefix };
+  }
+
+  function matchesAuthor(authors, { key, prefix }) {
     if (authors.has(key)) return true;
     if (prefix) {
       for (const name of authors) {
@@ -208,9 +225,9 @@
     return false;
   }
 
-  function hasKeyword(record, word) {
-    const prefix = !knownNames.has(word) && /^[a-z]{3,}$/.test(word);
-    if (matchesAuthor(record.authors, word, prefix)) return true;
+  function hasKeyword(record, term) {
+    const word = term.key;
+    if (matchesAuthor(record.authors, term)) return true;
     if (korean.test(word)) return record.koreanRuns.some(run => run.includes(word));
     return word.length <= 2 ? record.words.has(word) : record.text.includes(word);
   }
@@ -228,7 +245,7 @@
           return keys.map(value => ({ key: value }));
         }
       }
-      return [{ key, prefix: /(?:[가-힣]{2,}|[a-z]{3,})$/u.test(name) }];
+      return [authorTerm(key)];
     });
   }
 
@@ -242,6 +259,7 @@
 
   function refresh() {
     const { identifiers, keywords, people } = searchTerms(query.value);
+    const keywordTerms = keywords.map(authorTerm);
     const names = authorTerms(author.value);
     const filtering = Boolean(identifiers.length || keywords.length || people.length || names.length || year.value || type !== 'all');
     const counts = new Map();
@@ -251,10 +269,10 @@
       const yearMatches = !year.value || group.year === year.value;
       let count = 0;
       for (const record of group.records) {
-        const eligible = yearMatches && names.every(({ key, prefix }) => matchesAuthor(record.authors, key, prefix))
+        const eligible = yearMatches && names.every(term => matchesAuthor(record.authors, term))
           && identifiers.every(id => record.doi === id)
           && people.every(person => record.authors.has(person.key) || record.text.includes(person.phrase))
-          && keywords.every(word => hasKeyword(record, word));
+          && keywordTerms.every(term => hasKeyword(record, term));
         if (eligible) {
           counts.set(record.type, (counts.get(record.type) || 0) + 1);
           available++;
