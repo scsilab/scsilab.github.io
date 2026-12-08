@@ -146,6 +146,7 @@ button { font: inherit; color: inherit; }
 .breadcrumb a { color: var(--accent); }
 .page-intro h1 { font: 400 clamp(3.6rem,5.5vw,6rem)/1.06 var(--serif); letter-spacing: -.065em; margin-top: 1.5rem; }
 .page-intro p:not(.breadcrumb) { color: var(--muted); font-size: 1.1rem; max-width: 48rem; margin-top: .9rem; }
+.page-intro p.research-overview { max-width: none; }
 .page-content { padding-block: clamp(2.4rem,4.5vw,4.8rem); min-height: 45vh; }
 .research-detail { max-width: 66rem; padding-block: clamp(2rem,3.6vw,3.75rem); }
 .research-objective + .research-objective {

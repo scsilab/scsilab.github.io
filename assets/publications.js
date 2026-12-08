@@ -3,6 +3,8 @@
   if (!form) return;
 
   const query = form.querySelector('#pub-query');
+  const initialQuery = new URLSearchParams(location.search).get('q');
+  if (initialQuery !== null) query.value = initialQuery;
   const year = form.querySelector('#pub-year');
   const author = form.querySelector('#pub-author');
   const typeButtons = [...form.querySelectorAll('button[data-type]')];
@@ -56,17 +58,73 @@
   });
   narrow.addEventListener('change', arrangeControls);
   arrangeControls();
+
   function normalize(text) {
     return text.normalize('NFKD').toLowerCase()
-      .replace(/[\u0300-\u036f]/g, '')
-      .normalize('NFC')
-      .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
-      .trim();
+      .replace(/[\u0300-\u036f]/g, '').normalize('NFC')
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
   }
 
-  function tokens(text) {
-    const normalized = normalize(text);
-    return normalized ? normalized.split(' ') : [];
+  // Author metadata uses "family, given" or an individual name in its original script.
+  const knownNames = new Set();
+  const fullNames = new Set();
+  const surnames = new Set();
+  const givenWords = new Set();
+  let longestName = 1;
+  const korean = /^[가-힣]+$/u;
+
+  function indexAuthors(byline) {
+    const names = new Set();
+    if (!byline) return names;
+    // Protect the comma between a surname and printed initials before splitting the byline.
+    const printed = byline.textContent.replace(/,\s*(?=\p{L}\.)/gu, '\t').split(/\s*(?:,|&)\s*/);
+    const spellings = printed.map(name => name.replace('\t', ','));
+    if (byline.dataset.searchNames) spellings.push(...byline.dataset.searchNames.split(';'));
+    if (['Heo, J.', '허준'].includes(byline.querySelector('strong')?.textContent.trim())) {
+      spellings.push('Heo, Joon', '허준');
+    }
+
+    function add(value, full = false) {
+      if (!value) return;
+      const key = value.replaceAll(' ', '');
+      names.add(key);
+      knownNames.add(key);
+      if (full) fullNames.add(key);
+      longestName = Math.max(longestName, value.split(' ').length);
+    }
+
+    for (const spelling of spellings) {
+      const [family, given] = spelling.split(',').map(normalize);
+      if (!given) {
+        add(family, true);
+        if (/[a-z]/.test(family)) family.split(' ').forEach(word => add(word));
+        continue;
+      }
+      add(family);
+      surnames.add(family);
+      const words = given.split(' ');
+      for (const word of words) {
+        givenWords.add(word);
+        if (word.length > 1) add(word);
+      }
+      const initials = words.map(word => word[0]).join(' ');
+      add(given);
+      for (const variant of new Set([given, initials])) {
+        add(family + ' ' + variant, true);
+        add(variant + ' ' + family, true);
+      }
+    }
+    return names;
+  }
+
+  function doiValue(value) {
+    let identifier = value.trim().replace(/^doi:\s*/i, '');
+    const resolver = /^(?:https?:\/\/)?(?:dx\.)?doi\.org\//i;
+    if (resolver.test(identifier)) {
+      const path = identifier.replace(resolver, '').split(/[?#]/, 1)[0];
+      try { identifier = decodeURIComponent(path); } catch { return ''; }
+    }
+    return /^10\.\d{4,9}\/\S+$/i.test(identifier) ? identifier.toLowerCase() : '';
   }
 
   const groups = [...document.querySelectorAll('#pub-list .pub-year')].map(section => ({
@@ -74,50 +132,134 @@
     count: section.querySelector('.pub-year-count'),
     year: section.dataset.year,
     records: [...section.querySelectorAll('.pub-row')].map(row => {
-      const fields = ['.pub-kind', 'h3', '.pub-authors', '.pub-venue']
-        .map(selector => row.querySelector(selector)?.textContent || '');
+      const fields = [section.dataset.year, ...['h3', '.pub-kind', '.pub-venue'].map(
+        selector => row.querySelector(selector)?.textContent || ''
+      )].map(normalize);
       return {
         row,
         type: row.dataset.type,
-        authors: normalize(fields[2]),
-        search: normalize([section.dataset.year, ...fields].join(' '))
+        authors: indexAuthors(row.querySelector('.pub-authors')),
+        doi: doiValue(row.dataset.doi || row.querySelector('h3 a')?.getAttribute('href') || ''),
+        text: ' ' + fields.join(' | ') + ' ',
+        words: new Set(fields.flatMap(field => field.split(' '))),
+        koreanRuns: fields.flatMap(field => (field.match(/[가-힣]+(?: [가-힣]+)*/gu) || [])
+          .map(run => run.replaceAll(' ', '')))
       };
     })
   }));
-  const typeCounts = new Map();
-  const years = new Map();
-  let total = 0;
-  for (const group of groups) {
-    if (group.records.length) {
-      years.set(group.year, group.section.querySelector('h2').textContent.trim());
+
+  function searchTerms(input) {
+    const identifiers = [];
+    const remaining = input.replace(/\bdoi:\s+(?=10\.\d{4,9}\/)/gi, 'doi:').trim().split(/\s+/).filter(part => {
+      const doi = doiValue(part);
+      if (!doi) return true;
+      identifiers.push(doi);
+      return false;
+    });
+    const words = normalize(remaining.join(' ')).split(' ').filter(Boolean);
+    const keywords = [];
+    const people = [];
+    for (let start = 0; start < words.length;) {
+      let name = '';
+      let end = Math.min(words.length, start + Math.max(longestName, 3));
+      for (; end > start + 1; end--) {
+        const phrase = words.slice(start, end).join(' ');
+        if (knownNames.has(phrase.replaceAll(' ', ''))) {
+          name = phrase;
+          break;
+        }
+      }
+      if (!name && start + 1 < words.length) {
+        // Also bind an unlisted surname/initial combination so different coauthors cannot satisfy it.
+        const first = words[start];
+        const second = words[start + 1];
+        const isGiven = word => givenWords.has(word) || /^[a-z]$/.test(word);
+        if ((surnames.has(first) && isGiven(second)) || (isGiven(first) && surnames.has(second))) {
+          name = first + ' ' + second;
+          end = start + 2;
+        }
+      }
+      // Keep every supplied initial attached to its surname, including an unknown combination.
+      if (surnames.has(words[start]) && /^[a-z]$/.test(words[start + 1] || '')) {
+        let afterInitials = start + 2;
+        while (/^[a-z]$/.test(words[afterInitials] || '')) afterInitials++;
+        if (!name || afterInitials > end) {
+          end = afterInitials;
+          name = words.slice(start, end).join(' ');
+        }
+      }
+      if (name) {
+        people.push({ key: name.replaceAll(' ', ''), phrase: ' ' + name + ' ' });
+        start = end;
+      } else {
+        keywords.push(words[start++]);
+      }
     }
-    for (const record of group.records) {
-      typeCounts.set(record.type, (typeCounts.get(record.type) || 0) + 1);
-      total++;
+    return { identifiers, keywords, people };
+  }
+
+  function matchesAuthor(authors, key, prefix) {
+    if (authors.has(key)) return true;
+    if (prefix) {
+      for (const name of authors) {
+        if (name.startsWith(key)) return true;
+      }
     }
+    return false;
   }
-  for (const button of typeButtons) {
-    const count = button.dataset.type === 'all' ? total : typeCounts.get(button.dataset.type) || 0;
-    button.querySelector('span').textContent = String(count);
+
+  function hasKeyword(record, word) {
+    const prefix = !knownNames.has(word) && /^[a-z]{3,}$/.test(word);
+    if (matchesAuthor(record.authors, word, prefix)) return true;
+    if (korean.test(word)) return record.koreanRuns.some(run => run.includes(word));
+    return word.length <= 2 ? record.words.has(word) : record.text.includes(word);
   }
+
+  function authorTerms(input) {
+    return input.split(/[;&]/).flatMap(part => {
+      const name = normalize(part);
+      if (!name) return [];
+      const key = name.replaceAll(' ', '');
+      if (knownNames.has(key)) return [{ key }];
+      if (name.includes(' ')) {
+        const { keywords, people } = searchTerms(name);
+        const keys = [...keywords, ...people.map(person => person.key)];
+        if (keys.length > 1 && keys.every(value => fullNames.has(value))) {
+          return keys.map(value => ({ key: value }));
+        }
+      }
+      return [{ key, prefix: /(?:[가-힣]{2,}|[a-z]{3,})$/u.test(name) }];
+    });
+  }
+
+  const years = new Set(groups.filter(group => group.records.length).map(group => group.year));
   const selectedYear = year.value;
   const allYears = year.querySelector('option[value=""]').textContent;
   year.replaceChildren(new Option(allYears, ''));
-  for (const [value, label] of years) year.add(new Option(label, value));
+  for (const value of years) year.add(new Option(value, value));
   if (years.has(selectedYear)) year.value = selectedYear;
+  const total = groups.reduce((count, group) => count + group.records.length, 0);
 
   function refresh() {
-    const words = tokens(query.value);
-    const names = tokens(author.value);
-    const filtering = Boolean(words.length || names.length || year.value || type !== 'all');
+    const { identifiers, keywords, people } = searchTerms(query.value);
+    const names = authorTerms(author.value);
+    const filtering = Boolean(identifiers.length || keywords.length || people.length || names.length || year.value || type !== 'all');
+    const counts = new Map();
+    let available = 0;
     let matches = 0;
     for (const group of groups) {
       const yearMatches = !year.value || group.year === year.value;
       let count = 0;
       for (const record of group.records) {
-        const show = yearMatches && (type === 'all' || record.type === type)
-          && words.every(word => record.search.includes(word))
-          && names.every(name => record.authors.includes(name));
+        const eligible = yearMatches && names.every(({ key, prefix }) => matchesAuthor(record.authors, key, prefix))
+          && identifiers.every(id => record.doi === id)
+          && people.every(person => record.authors.has(person.key) || record.text.includes(person.phrase))
+          && keywords.every(word => hasKeyword(record, word));
+        if (eligible) {
+          counts.set(record.type, (counts.get(record.type) || 0) + 1);
+          available++;
+        }
+        const show = eligible && (type === 'all' || record.type === type);
         record.row.hidden = !show;
         if (show) count++;
       }
@@ -125,14 +267,29 @@
       group.count.textContent = count + (count === 1 ? ' record' : ' records');
       matches += count;
     }
-    typeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.type === type)));
+    for (const button of typeButtons) {
+      const category = button.dataset.type;
+      button.querySelector('span').textContent = String(category === 'all' ? available : counts.get(category) || 0);
+      button.setAttribute('aria-pressed', String(category === type));
+    }
     updateDisclosure();
     if (!filtering) status.textContent = '';
     else if (!matches) status.textContent = 'No matching publications. Try a different search or filter.';
     else status.textContent = 'Showing ' + matches + ' of ' + total + ' records.';
   }
 
+  function saveQuery() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    const url = new URL(location.href);
+    const term = query.value.trim();
+    if ((url.searchParams.get('q') || '') === term) return;
+    if (term) url.searchParams.set('q', term);
+    else url.searchParams.delete('q');
+    history.replaceState(history.state, '', url);
+  }
+
   query.addEventListener('input', refresh);
+  query.addEventListener('change', saveQuery);
   author.addEventListener('input', refresh);
   year.addEventListener('change', refresh);
   for (const button of typeButtons) {
@@ -141,10 +298,14 @@
       refresh();
     });
   }
-  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    saveQuery();
+  });
   form.addEventListener('reset', event => {
     event.preventDefault();
     query.value = '';
+    saveQuery();
     author.value = '';
     year.value = '';
     type = 'all';
@@ -154,6 +315,3 @@
   refresh();
   form.hidden = false;
 })();
-
-
-
