@@ -191,6 +191,7 @@ button { font: inherit; color: inherit; }
 }
 .sample-image span { color: var(--muted); font: 500 .8rem/1.35 var(--mono); letter-spacing: .04em; }
 .objective-summary { max-width: 66ch; }
+#physical-ai-platform .objective-summary { max-width: none; }
 .objective-summary h3 { font: 600 1rem/1.45 var(--sans); }
 .objective-summary p { margin-top: .45rem; line-height: 1.65; color: var(--muted); }
 .summary-sample { display: flex; align-items: center; gap: .75rem; }
