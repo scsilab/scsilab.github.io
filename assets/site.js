@@ -30,3 +30,25 @@
   narrow.addEventListener('change', () => setOpen(false));
   window.addEventListener('pageshow', () => setOpen(false));
 })();
+
+(() => {
+  if (location.origin !== 'https://scsilab.github.io') return;
+
+  const privacyLink = document.createElement('a');
+  privacyLink.href = 'https://policies.google.com/technologies/partner-sites';
+  privacyLink.textContent = 'how Google uses this data';
+  const notice = document.createElement('p');
+  notice.append('We use Google Analytics cookies to measure site traffic. Learn ', privacyLink, '.');
+  document.querySelector('.footer-lab')?.append(notice);
+
+  const measurementId = 'G-NRW3P0HHJW';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', measurementId);
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.append(script);
+})();
