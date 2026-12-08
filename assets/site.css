@@ -179,7 +179,6 @@ button { font: inherit; color: inherit; }
 .platform-clips img { width: 100%; height: 100%; object-fit: contain; }
 .platform-clips figcaption { margin-top: .7rem; }
 .platform-clips h4 { margin: 0 0 .2rem; font: 600 1rem/1.4 var(--sans); }
-.platform-clips a { font: 500 .85rem/1.45 var(--sans); color: var(--accent); }
 .sample-image {
   display: grid;
   place-items: center;
