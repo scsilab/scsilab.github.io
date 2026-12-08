@@ -106,7 +106,7 @@
       </div>
       <div class="objective-summary">
         <h3>Research summary</h3>
-        <p>We train a generative model on observed building layouts. The model uses a plot’s shape, land use, and urban context to place a requested number of buildings and generate their footprints, uses, and heights.</p>
+        <p>We aim to generate alternative building layouts that reflect the spatial character of a reference neighborhood. We train a causal Transformer on observed layouts, using a learned representation of how plots, streets, and intersections relate to one another. Given this context, the plot’s shape and land use, and a requested building count, the model generates each building’s position, shape, use, and height in sequence. The Seoul examples show how layouts change as we vary the building count or, with the count fixed, change the land use and neighborhood context.</p>
       </div>
     </section>
 
@@ -160,7 +160,7 @@
       </div>
       <div class="objective-summary">
         <h3>Research summary</h3>
-        <p>We developed a segmentation model that combines satellite imagery with information about how water flows over the ice to map the boundaries of supraglacial lakes.</p>
+        <p>We aim to map the boundaries of meltwater lakes on the Greenland Ice Sheet, where dark patches of ice can resemble water in satellite images. We developed a U-Net with multiscale spatial FiLM to combine satellite imagery with terrain information. At several stages of the U-Net, local slope and drainage patterns guide how the model interprets the image at each location. In the narrow-lake example, this reduces the area of ice above the lake that the image-only model mistakenly identifies as water.</p>
       </div>
     </section>
 
@@ -185,7 +185,7 @@
       </div>
       <div class="objective-summary">
         <h3>Research summary</h3>
-        <p>We developed a model that learns each person’s movement patterns from their location history and predicts where they are likely to go.</p>
+        <p>We aim to predict where a person is likely to be at a given time from their past movements. Our model, CityCondBERT, uses a city-conditioned Transformer encoder to learn from the sequence of places a person visits, the time of day, and the gaps between observations. We first train the model on travel histories from multiple cities, then fine-tune it for each city. This lets predictions in cities with fewer observations draw on movement patterns learned elsewhere.</p>
       </div>
     </section>
     <nav class="research-return" aria-label="Research navigation"><a class="text-link" href="../research.html#geo-ai">Back to research areas</a></nav>
