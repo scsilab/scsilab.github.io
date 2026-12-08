@@ -160,6 +160,26 @@ button { font: inherit; color: inherit; }
 .objective-number { display: block; margin-bottom: .5rem; color: var(--accent); font: 500 .87rem/1.4 var(--mono); letter-spacing: .015em; }
 .objective-figure { margin-block: clamp(1.1rem,2vw,1.7rem); }
 .objective-figure img { width: 100%; height: auto; }
+.platform-heading {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.25rem;
+  margin: 1.4rem 0 1rem; padding-top: 1.15rem; border-top: 1px solid var(--line);
+}
+.platform-heading h3 { font: 500 clamp(1.15rem,2vw,1.45rem)/1.3 var(--sans); letter-spacing: -.025em; }
+#platform-playback {
+  color: var(--accent); background: white; border: 1px solid var(--accent-line); border-radius: 3px;
+  padding: .4rem .75rem; font: 600 .82rem/1.45 var(--sans); cursor: pointer;
+}
+#platform-playback:hover { background: var(--paper); }
+.platform-clips {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr));
+  gap: 1.5rem; margin-bottom: clamp(1.6rem,3vw,2.5rem);
+}
+.platform-clips figure { min-width: 0; }
+.platform-clips picture { display: block; aspect-ratio: 16 / 9; background: var(--midnight); border-radius: 3px; overflow: hidden; }
+.platform-clips img { width: 100%; height: 100%; object-fit: contain; }
+.platform-clips figcaption { margin-top: .7rem; }
+.platform-clips h4 { margin: 0 0 .2rem; font: 600 1rem/1.4 var(--sans); }
+.platform-clips a { font: 500 .85rem/1.45 var(--sans); color: var(--accent); }
 .sample-image {
   display: grid;
   place-items: center;
