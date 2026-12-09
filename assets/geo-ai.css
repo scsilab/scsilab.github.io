@@ -7,7 +7,7 @@
   border-radius: 3px;
   background: var(--midnight);
 }
-.urban-experiments, .lake-comparison, .diagram {
+.urban-experiments, .lake-comparison, .diagram, #geofm .geofm-carousel {
   border: 1px solid var(--line);
   border-radius: 3px;
   background: white;
@@ -93,7 +93,7 @@
   cursor: zoom-in;
 }
 .diagram img { height: auto; min-height: 0; }
-.mobility-figures figure {
+.mobility-figures figure, #geofm .geofm-figures > figure {
   display: grid;
   grid-template-rows: 1fr auto;
 }
@@ -166,4 +166,88 @@ html:has(#diagram-viewer[open]) { overflow: hidden; }
 .diagram-viewport:focus-visible, .diagram-dismiss:focus-visible, .diagram-close:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: -3px;
+}
+
+#geofm .geofm-figures {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+#geofm .geofm-carousel { padding: .5rem; }
+#geofm .geofm-slides { display: grid; }
+#geofm .geofm-slide {
+  display: grid;
+  grid-area: 1 / 1;
+  gap: .85rem;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .5s ease, visibility 0s linear .5s;
+}
+#geofm .geofm-slide.is-current {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+#geofm .geofm-slide .diagram { border: 0; padding: 0; }
+#geofm .geofm-slide button.diagram { padding-top: 1.4rem; }
+#geofm .geofm-slide button.diagram::after {
+  top: 0;
+  right: 0;
+  width: 1.3rem;
+  height: 1.3rem;
+  font-size: 1rem;
+}
+#geofm .geofm-slide .diagram img { aspect-ratio: 1800 / 691; }
+#geofm .geofm-slide figcaption {
+  margin-top: .35rem;
+  color: var(--muted);
+  font: 600 .9rem/1.4 var(--sans);
+  text-align: center;
+}
+#geofm .geofm-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  margin-top: .35rem;
+}
+#geofm .geofm-dots { display: flex; }
+#geofm .geofm-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: .15rem .3rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: 600 .85rem/1.4 var(--sans);
+  cursor: pointer;
+}
+#geofm .geofm-controls button:hover { background: var(--accent-soft); }
+#geofm .geofm-controls [data-geofm-step] { font-size: 1.45rem; }
+#geofm .geofm-controls [data-geofm-playback] { min-width: 3.6rem; }
+#geofm .geofm-dots button::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+}
+#geofm .geofm-dots button[aria-current="true"]::before { background: var(--accent); }
+#geofm .geofm-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 670px) {
+  #geofm .geofm-figures { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #geofm .geofm-slide { transition: none; }
 }
