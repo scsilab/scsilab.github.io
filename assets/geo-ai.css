@@ -7,7 +7,7 @@
   border-radius: 3px;
   background: var(--midnight);
 }
-.urban-experiments, .lake-comparison, .diagram, #geofm .geofm-carousel {
+.urban-experiments, .lake-comparison, #geofm .geofm-carousel {
   border: 1px solid var(--line);
   border-radius: 3px;
   background: white;
@@ -86,86 +86,9 @@
 .lake-comparison td { padding: 0; }
 .lake-comparison img { height: auto; }
 .lake-key { margin-top: .7rem; }
-.diagram {
-  display: grid;
-  place-items: center;
-  padding: .5rem;
-  cursor: zoom-in;
-}
-.diagram img { height: auto; min-height: 0; }
 .mobility-figures figure, #geofm .geofm-figures > figure {
   display: grid;
   grid-template-rows: 1fr auto;
-}
-
-button.diagram {
-  position: relative;
-  width: 100%;
-  padding-top: 2.2rem;
-}
-button.diagram::after {
-  content: '⤢';
-  position: absolute;
-  top: .25rem;
-  right: .3rem;
-  display: grid;
-  place-items: center;
-  width: 1.65rem;
-  height: 1.65rem;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: white;
-  color: var(--accent);
-  font: 1.15rem/1 system-ui, sans-serif;
-}
-button.diagram:is(:hover,:focus-visible)::after { background: var(--accent-soft); }
-html:has(#diagram-viewer[open]) { overflow: hidden; }
-#diagram-viewer {
-  width: min(94vw, 85rem);
-  max-height: 92vh;
-  max-height: 92dvh;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  color: var(--ink);
-  background: white;
-  overflow: hidden;
-}
-#diagram-viewer[open] { display: flex; flex-direction: column; }
-#diagram-viewer::backdrop { background: rgb(9 26 56 / 76%); }
-.diagram-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .8rem;
-  padding: .35rem .5rem .35rem 1rem;
-  border-bottom: 1px solid var(--line);
-}
-.diagram-toolbar h2 { font: 600 1rem/1.4 var(--sans); }
-.diagram-close {
-  flex: 0 0 2.75rem;
-  height: 2.75rem;
-  border: 0;
-  border-radius: 3px;
-  background: white;
-  font-size: 1.6rem;
-  cursor: pointer;
-}
-.diagram-close:hover { background: var(--accent-soft); }
-.diagram-viewport { overflow: auto; overscroll-behavior: contain; }
-.diagram-dismiss {
-  display: block;
-  width: 100%;
-  min-width: 48rem;
-  padding: .75rem;
-  border: 0;
-  background: white;
-  cursor: zoom-out;
-}
-.diagram-dismiss img { width: auto; height: auto; margin-inline: auto; }
-.diagram-viewport:focus-visible, .diagram-dismiss:focus-visible, .diagram-close:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: -3px;
 }
 
 #geofm .geofm-figures {
