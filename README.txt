@@ -2,7 +2,7 @@
 
 시안 열기
 ZIP 파일의 압축을 모두 푼 뒤 scsi-lab-draft 폴더의 index.html을 브라우저에서 엽니다.
-홈에서는 강연 영상, 연구 영상과 협력 기관 로고를 볼 수 있습니다. 상단의 Explore research를 누르면 네 분야의 카드가 있는 Research 페이지가 열립니다.
+홈에서는 최신 소식, 최근 논문, 협력 기관을 볼 수 있습니다. 상단의 Explore research를 누르면 네 분야의 카드가 있는 Research 페이지가 열립니다.
 
 GitHub 공동 작업
 처음 한 번 공용 저장소를 복제합니다.
@@ -19,8 +19,7 @@ GitHub 공동 작업
 GitHub Pages 배포 소스를 main 브랜치의 /(root)로 설정하면 main에 반영된 파일이 https://scsilab.github.io/ 에 자동 배포됩니다.
 
 내용 수정
-• index.html에서 표지, 연구실 소개, 영상, 협력 기관, 최신 소식과 논문을 수정합니다.
-• Lectures 두 편은 기존 홈페이지 Education 섹션의 영상이고, 아래 Research videos 두 편은 기존 Research 섹션의 Spot 영상입니다. 각 lecture-card의 두 YouTube 링크에 같은 주소를 입력하고 제목과 재생 버튼의 aria-label을 함께 수정합니다. 썸네일은 assets/images/lectures 또는 assets/images/research-videos에 있습니다. HTTP 미리보기에서는 사진을 누르면 플레이어가 열리고, 파일을 직접 열면 YouTube에서 시청합니다. 영상 재생에는 인터넷 연결이 필요합니다.
+• index.html에서 표지, 연구실 소개, 협력 기관, 최신 소식과 논문을 수정합니다.
 • Collaborators는 기존 홈페이지에 실린 20개 로고를 원래 순서대로 배치했습니다. collaborator-grid에서 각 이미지 파일 경로와 기관명이 적힌 alt를 수정합니다. 로고 파일은 assets/images/collaborators에 있습니다.
 • research.html, people.html, publications.html, news.html에서 각 메뉴의 본문을 수정합니다. 홈과 상세 페이지에 함께 나오는 제목은 두 곳에서 맞춰 주세요.
 • Join Us의 상시 모집 안내와 연락처는 join-us.html에서 수정합니다. 주소나 전화번호를 바꾸면 각 페이지 하단의 Contact 정보도 함께 수정해 주세요.
