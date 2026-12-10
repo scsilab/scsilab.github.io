@@ -14,7 +14,8 @@
     const image = button.querySelector('img').cloneNode();
     image.loading = 'eager';
     surface.replaceChildren(image);
-    title.textContent = button.closest('figure').querySelector('figcaption').textContent.trim();
+    const caption = button.closest('figure').querySelector('figcaption');
+    title.textContent = (caption.querySelector('h4') || caption).textContent.trim();
     viewer.setAttribute('aria-description', image.alt);
     if (!viewer.open) viewer.showModal();
     viewport.scrollTo(0, 0);
