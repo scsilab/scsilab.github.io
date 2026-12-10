@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#102650">
   <title>Mapping Science · Research · SCSI Lab</title>
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg?v=blue-1">
-  <link rel="stylesheet" href="../assets/site.css?v=restored-1">
+  <link rel="stylesheet" href="../assets/site.css?v=research-archive-1">
   <script src="../assets/site.js" defer></script>
 </head>
 <body data-page="research">
@@ -38,30 +38,80 @@
       <h1>Mapping Science</h1>
     </div>
   </header>
-  <div class="container research-detail">
-    <section class="research-objective" aria-labelledby="objective-1">
-      <h2 id="objective-1"><span class="objective-number">Research Objective 1</span> Sample</h2>
+  <div class="container research-detail research-archive">
+    <section class="research-objective" aria-labelledby="introduction">
+      <h2 id="introduction">Introduction</h2>
       <figure class="objective-figure">
-        <!-- Replace this placeholder with the objective image and its alt text. -->
-        <div class="sample-image" role="img" aria-label="Sample research figure"><span aria-hidden="true">Sample</span></div>
+        <img src="../assets/images/mapping-science/integrated-software.webp" alt="Integrated software development connects sensor calibration, sensor integration, SLAM and active sensing with model development on a Hadoop platform." width="804" height="691">
       </figure>
-      <div class="objective-summary">
-        <h3>Research summary</h3>
-        <!-- Replace this placeholder paragraph with a short summary. -->
-        <p class="summary-sample"><span class="sample">Sample</span></p>
-      </div>
+      <ul class="research-source-text">
+        <li>Developing an virtual space or digital twin is necessary since, it could be a base platform for integrating data form main technologies of industrial revolution 4.0, which includes Artificial Intelligence(AI), distributed computing, Internet of Things(IoT) and big data analysis.</li>
+        <li>Research part “Mapping Science” focus on developing 3D model as an platform for applying the technologies of industrial revolution 4.0. Platform is based on Hadoop which handles massive data from diverse sensors e.g. LiDAR, IMU, and extracts geometric and context information to construct 3D model. Furthermore, we are developing a system for collecting massive data based on SLAM.</li>
+      </ul>
+      <a class="text-link" href="../assets/images/research-panels/mapping-science-1.png" aria-label="View the original Introduction poster">View original poster</a>
     </section>
-    <section class="research-objective" aria-labelledby="objective-2">
-      <h2 id="objective-2"><span class="objective-number">Research Objective 2</span> Sample</h2>
+    <section class="research-objective" aria-labelledby="system-development">
+      <h2 id="system-development">System Development</h2>
       <figure class="objective-figure">
-        <!-- Replace this placeholder with the objective image and its alt text. -->
-        <div class="sample-image" role="img" aria-label="Sample research figure"><span aria-hidden="true">Sample</span></div>
+        <img src="../assets/images/mapping-science/system-development.webp" alt="System development workflow for robot-based 3D spatial data collection, from sensor integration and calibration to active SLAM and motion control." width="990" height="216" loading="lazy">
       </figure>
-      <div class="objective-summary">
-        <h3>Research summary</h3>
-        <!-- Replace this placeholder paragraph with a short summary. -->
-        <p class="summary-sample"><span class="sample">Sample</span></p>
+      <ul class="research-source-text">
+        <li>Optimal sensor integration plan is confirmed by comparing diverse systems e.g. backpack type, handheld system, mobile system etc.. Based on the integration plan, sensor calibration technique is developed.</li>
+        <li>After completing sensor calibration, the prototype version of 3D spatial data collecting system is developed. Final goal will be implementing robotics algorithms to automatically navigating the space and actively sensing the environment.</li>
+      </ul>
+      <div class="research-figure-grid research-equipment">
+        <figure>
+          <img src="../assets/images/mapping-science/sensor-integration.webp" alt="Diagram of the computer, controller and three sensors connected to the mobile mapping system." width="291" height="246" loading="lazy">
+          <figcaption>Sensor Integration</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/mapping-science/sensor-calibration-diagram.webp" alt="Sensor calibration diagram showing baselines and reference axes." width="257" height="248" loading="lazy">
+          <figcaption>Sensor Calibration 1</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/mapping-science/sensor-calibration-rig.webp" alt="Calibration targets positioned around the prototype in the lab." width="245" height="246" loading="lazy">
+          <figcaption>Sensor Calibration 2</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/mapping-science/developed-system.webp" alt="Mobile mapping prototype with a laptop and sensors mounted on a wheeled base." width="200" height="247" loading="lazy">
+          <figcaption>Developed System</figcaption>
+        </figure>
       </div>
+      <div class="research-figure-grid">
+        <figure>
+          <img src="../assets/images/mapping-science/occupancy-grid.webp" alt="Top-down occupancy grid map of the scanned corridors." width="471" height="288" loading="lazy">
+          <figcaption>Result – 2D OGM</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/mapping-science/mapping-point-cloud.webp" alt="Height-colored point cloud of the same corridors." width="537" height="288" loading="lazy">
+          <figcaption>Result – 3D Point Cloud</figcaption>
+        </figure>
+      </div>
+      <a class="text-link" href="../assets/images/research-panels/mapping-science-2.png" aria-label="View the original System Development poster">View original poster</a>
+    </section>
+    <section class="research-objective" aria-labelledby="model-development">
+      <h2 id="model-development">Model Development</h2>
+      <figure class="objective-figure">
+        <img src="../assets/images/mapping-science/model-development.webp" alt="Model development workflow for extracting geometric, topological and contextual information from point clouds." width="976" height="211" loading="lazy">
+      </figure>
+      <ul class="research-source-text">
+        <li>Modeling part consists of 3 main stages: Geometric modeling; Topological modeling; Context modeling. LiDAR based point cloud data was implemented to geometric and topological modeling algorithms.</li>
+        <li>For context modeling, it is planed to implement Deep Learning algorithms. We consider using point cloud data independently and also additional data from the system.</li>
+      </ul>
+      <div class="research-figure-grid">
+        <figure>
+          <img src="../assets/images/mapping-science/building-point-cloud.webp" alt="Side and overhead views of the building point cloud, colored by elevation." width="503" height="362" loading="lazy">
+          <figcaption>3D Point Cloud</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/mapping-science/geometric-modeling-result.webp" alt="Side and overhead wireframe views of the building." width="503" height="362" loading="lazy">
+          <figcaption>Geometric Modeling Result</figcaption>
+        </figure>
+      </div>
+      <figure class="objective-figure">
+        <img src="../assets/images/mapping-science/building-reconstruction.webp" alt="Three views of a building façade, progressing from point data through a wireframe to a rendered model." width="1021" height="403" loading="lazy">
+      </figure>
+      <a class="text-link" href="../assets/images/research-panels/mapping-science-3.png" aria-label="View the original Model Development poster">View original poster</a>
     </section>
     <nav class="research-return" aria-label="Research navigation"><a class="text-link" href="../research.html#mapping-science">Back to research areas</a></nav>
   </div>
