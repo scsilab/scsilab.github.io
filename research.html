@@ -7,7 +7,7 @@
   <meta name="description" content="Explore Physical AI, Geo AI, Mapping Science, and Spatial Data Science at SCSI Lab, Yonsei University.">
   <title>Research · SCSI Lab</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=blue-1">
-  <link rel="stylesheet" href="assets/site.css?v=research-intro-1">
+  <link rel="stylesheet" href="assets/site.css?v=research-photos-1">
   <script src="assets/site.js" defer></script>
   <script src="assets/research.js" defer></script>
 </head>
@@ -44,20 +44,37 @@
   <section class="research-index container" aria-label="Research areas">
     <div class="research-grid">
       <a class="research-card" id="physical-ai" data-research-slug="physical-ai" href="research/physical-ai.html" aria-labelledby="card-physical-ai">
-        <div class="card-image"><img id="infrastructure" src="assets/images/research-sim/physical-ai.jpg" alt="A simulated quadruped steps onto a concrete slab. Cyan points mark the terrain sampled around its feet." width="1600" height="800"></div>
-        <div class="card-copy"><h2 id="card-physical-ai">Physical AI</h2><p>Training robots to inspect construction sites and move materials in simulation.</p></div>
+        <div class="card-image" id="infrastructure">
+          <img src="assets/images/physical-ai-platform/clip-2.webp" width="640" height="360" alt="Unitree quadrupeds walking across a simulated warehouse floor in RESMOS.">
+        </div>
+        <div class="card-copy"><h2 id="card-physical-ai">Physical AI</h2><p>Training robots to walk and handle objects in simulated environments using RESMOS.</p></div>
       </a>
       <a class="research-card" id="geo-ai" data-research-slug="geoai" href="research/geo-ai.html" aria-labelledby="card-geo-ai">
-        <div class="card-image"><img id="terrain-sensing" src="assets/images/research-art/geo-ai.jpg" alt="Illustration of a river valley with agricultural fields outlined by land-cover class." width="1280" height="640"></div>
-        <div class="card-copy"><h2 id="card-geo-ai">Geo AI</h2><p>Generating city layouts, mapping lakes on glaciers, and predicting human mobility.</p></div>
+        <div class="card-image" id="terrain-sensing">
+          <!-- Show the input and prediction from the same figure, omitting the reference panel. -->
+          <svg viewBox="28 60 563 563" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Aerial image of farmland.">
+            <image href="assets/media/geo-ai/geofm/land_cover_segmentation.webp" width="1800" height="691"/>
+          </svg>
+          <svg viewBox="1209 60 563 563" preserveAspectRatio="xMidYMid slice" role="img" aria-label="GeoFM land cover predictions for the same area.">
+            <image href="assets/media/geo-ai/geofm/land_cover_segmentation.webp" width="1800" height="691"/>
+          </svg>
+        </div>
+        <div class="card-copy"><h2 id="card-geo-ai">Geo AI</h2><p>Mapping land cover and lakes on glaciers, generating urban layouts, and predicting human mobility.</p></div>
       </a>
       <a class="research-card" id="mapping-science" data-research-slug="mapping-science" href="research/mapping-science.html" aria-labelledby="card-mapping-science">
-        <div class="card-image"><img id="urban-mapping" src="assets/images/research-art/mapping-science.jpg" alt="Illustration of one building façade transitioning from a LiDAR point cloud to a solid 3D model." width="1280" height="640"></div>
-        <div class="card-copy"><h2 id="card-mapping-science">Mapping Science</h2><p>Turning laser scans and motion measurements into 3D maps of buildings.</p></div>
+        <div class="card-image" id="urban-mapping">
+          <img src="assets/images/mapping-science/building-reconstruction.webp" width="1021" height="403" loading="lazy" decoding="async" alt="The same building façade shown as a LiDAR point cloud, a wireframe, and a 3D model.">
+        </div>
+        <div class="card-copy"><h2 id="card-mapping-science">Mapping Science</h2><p>Reconstructing buildings in 3D from laser scans and motion measurements.</p></div>
       </a>
       <a class="research-card" id="spatial-data-science" data-research-slug="data-science" href="research/spatial-data-science.html" aria-labelledby="card-spatial-data-science">
-        <div class="card-image"><img src="assets/images/research-art/spatial-data-science.jpg" alt="Illustration of mobility routes following streets through a three-dimensional city model." width="1280" height="640"></div>
-        <div class="card-copy"><h2 id="card-spatial-data-science">Spatial Data Science</h2><p>Using location data to investigate urban mobility and regional differences in health.</p></div>
+        <div class="card-image">
+          <svg viewBox="19 26 1684 962" preserveAspectRatio="xMidYMid slice" role="img"
+               aria-label="Street views of Incheon and Pyeongchang beside DeepLab v3 overlays identifying vegetation, buildings, roads, and sky.">
+            <image href="assets/images/spatial-data-science/street-view-segmentation-joo-2026.webp" width="1720" height="1160"/>
+          </svg>
+        </div>
+        <div class="card-copy"><h2 id="card-spatial-data-science">Spatial Data Science</h2><p>Using street imagery and mobility data to study urban greenery, travel, and public health.</p></div>
       </a>
     </div>
   </section>

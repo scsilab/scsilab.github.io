@@ -38,18 +38,19 @@ GitHub Pages 배포 소스를 main 브랜치의 /(root)로 설정하면 main에 
 • Faculty는 확대 카드입니다. 교수 사진은 assets/images/people/joon-heo.webp, 이름·소속·연구 분야·교수실 연락처는 people.html의 faculty-info에 있습니다. 연락처를 변경할 때는 같은 페이지의 profile-001도 함께 수정합니다. 교수실 번호는 02-2123-5797, Join Us의 연구실 대표 번호는 02-2123-7479입니다.
 • 교수 카드의 View full faculty profile 링크는 faculty.html을 엽니다. 교수의 경력·학력·수상 이력을 수정할 때는 이 페이지와 people.html의 profile-001을 함께 갱신합니다.
 • 구성원을 추가할 때는 해당 그룹의 li 요소를 복사합니다. 카드의 data-profile 값과 연결된 template의 id를 서로 같은 새 값으로 지정해 주세요.
-• 홈 표지 왼쪽은 assets/images/hero-remote-sensing.webp, 오른쪽은 assets/images/hero-construction-sim.webp입니다. 두 그림 모두 1448 × 1086이며, 같은 폴더의 -small.webp 파일은 640 × 480입니다. 교체할 때 index.html의 대체 설명도 함께 확인합니다.
-• Research 목록에 표시되는 분야별 대표 그림은 Physical AI의 assets/images/research-sim/physical-ai.jpg (1600 × 800), 그리고 assets/images/research-art의 geo-ai.jpg, mapping-science.jpg, spatial-data-science.jpg (1280 × 640)입니다. 모바일에서는 가운데가 크게 보이므로 주요 피사체를 중앙에 둡니다.
+• 홈 표지 왼쪽은 GeoFM 항공영상 객체 탐지 결과(aerial_object_detection.webp)의 예측 패널, 오른쪽은 RESMOS 화면(resmos-interface.webp)의 휴머노이드 시뮬레이션입니다. index.html에서 그림을 바꾸면 head의 preload 경로와 SVG image의 href를 함께 수정합니다.
+• 홈의 Latest news는 index.html의 news-entry에 행사 사진, 날짜, 제목, 상세 페이지 링크를 함께 넣습니다. 새 소식을 추가할 때 news.html의 행사 정보와 일치하는지 확인합니다.
+• Research 목록은 research.html에서 수정합니다. Physical AI에는 RESMOS 사족보행 시뮬레이션, Geo AI에는 토지피복 분류의 원본과 예측 패널, Mapping Science에는 건물 3D 복원 단계, Spatial Data Science에는 거리 영상 분할 결과를 표시합니다. 거리 영상의 논문 출처와 라이선스는 research/spatial-data-science.html의 그림 아래에 있습니다.
+• 표지와 연구 카드는 상세 페이지의 WebP 원본을 공유합니다. 그림의 일부만 표시할 때 SVG의 viewBox에 원본 픽셀 기준으로 왼쪽 위치, 위쪽 위치, 너비, 높이를 차례로 지정합니다. 원본 교체 시 image의 실제 크기와 SVG의 aria-label 또는 img의 alt를 확인합니다.
 • Geo AI의 네 연구 주제는 research/geo-ai.html, 전용 스타일은 assets/geo-ai.css, 영상 미리보기와 슬라이드 전환은 assets/geo-ai-preview.js, 그림과 영상은 assets/media/geo-ai에서 수정합니다. Research 목록의 Geo AI 카드 문구는 research.html에서 수정합니다.
 • Mapping Science와 Spatial Data Science의 원문과 캡션은 각각 research/mapping-science.html, research/spatial-data-science.html에서 수정합니다. 두 페이지의 도표는 assets/images/mapping-science와 assets/images/spatial-data-science에, 원본 패널은 assets/images/research-panels에 있습니다. Geo AI와 두 페이지는 연구 목표 번호, 주제와 소제목, 도표, Research summary 순서를 공유합니다. 도표 확대는 assets/research-diagrams.js와 assets/research-diagrams.css에서 관리합니다.
 • research/physical-ai.html에서 Physical AI Platform의 RESMOS 데모와 요약을 수정합니다. 두 번째 연구 목표인 Vision-based Robot Learning은 제목만 표시합니다.
 • 같은 이름으로 이미지 파일을 교체할 수 있습니다. 형식이나 이름을 바꾸면 해당 HTML의 img 요소에서 src와 대체 설명인 alt도 수정해 주세요.
 • 방문 통계는 assets/site.js에서 연구실 전용 GA4 웹 스트림(G-NRW3P0HHJW)으로 연결합니다. 공개 주소 https://scsilab.github.io 에서만 기본 Google 태그가 동작하며, 방문자와 페이지 조회는 GA4 보고서에서 확인합니다. 향상된 측정 항목은 해당 웹 스트림에서 관리합니다.
 • 기본 배색은 네이비 헤더(#102650), 코발트 블루 링크(#2353b6), 옅은 블루 배경(#edf2fa)입니다. 공통 색상과 글꼴은 assets/site.css 상단의 :root에서, 메뉴 동작은 assets/site.js에서 수정합니다.
-• 홈 표지의 두 그림은 ImageGen으로 제작한 시뮬레이션 시안입니다. 데스크톱에서는 연구실 이름을 가운데 두고 두 그림을 양옆에 배치하며, 800px 이하에서는 가운데 제목 아래에 그림을 나란히 표시합니다.
-• Research의 네 대표 그림도 ImageGen으로 제작했습니다. Physical AI 그림은 NVIDIA의 로봇 시뮬레이션 예시를 참고해 만든 가상 건설 현장입니다. 나머지는 하천 주변의 토지 피복 분류, 건물의 점군과 3D 복원, 도시 도로망의 이동 경로를 표현합니다.
+• 홈 표지는 800px 이하에서 연구실 이름 아래에 두 그림을 나란히 표시합니다. Research 카드는 750px 이하에서 그림을 설명 위에 표시합니다.
 
-홈 표지 제작 프롬프트
+이전 홈 표지 제작 프롬프트 (현재 미사용)
 Geo AI
 가로 4:3, 원격탐사 Geo AI 학술 연구실 홈페이지의 고급 과학 시각화. 짙은 네이비 작업 공간에 하나의 강 유역을 담은 비스듬한 연속 지도 타일이 떠 있다. 화면 아래쪽 절반은 얇고 완전히 평평한 정사보정 근적외선 위성영상: 적자색 식생, 모자이크 농경지, 청회색 도심, 짙은 남색의 S자 강과 뚜렷한 도로가 실제 픽셀 텍스처로 보인다. 대각선 복원 전선을 따라 동일한 강과 도로가 정확히 이어지며 위쪽 절반에서는 지형이 솟아나 고도 차가 있는 솔리드 지표면이 되고 건물 매스가 영상의 건물 자리에서 솟는다. 복원 경계의 짧은 부분만 삼각망으로 드러낸다. 3D 구간의 시가지를 지나는 푸른 강을 따라 반투명 청록색 범람 가능 구역이 낮은 둔치와 저지대 시가지에만 겹쳐지고 높은 구릉에서 멈춘다. 원격탐사 관측, 3D 복원, 지형과 시가지 관계 해석의 흐름을 그림만으로 이해할 수 있게. 한 장의 정합된 지리 장면, 밝고 깨끗한 건물, 절제된 과학적 색채, 선명하고 명료한 큰 형태. 평면 영상, 건물, 푸른 범람 영역이 모두 중앙 65% 안에서 읽히도록. 과도한 발광, 점군, 위성 실물, 지구본, 위성 접시, UI, 레이블, 화살표, 문자, 로고 없음.
 
@@ -72,7 +73,7 @@ Media 원본 — https://scsi.yonsei.ac.kr/news.html?type=media
 Physical AI 시각 참고 — NVIDIA Isaac Sim 기술 블로그의 그림 3 (가상 작업 환경), 그림 7 (사족보행 로봇 시뮬레이션): https://developer.nvidia.com/blog/a-beginners-guide-to-simulating-and-testing-robots-with-ros-2-and-nvidia-isaac-sim/
 사족보행 로봇의 지형 센서 참고 — https://isaac-sim.github.io/IsaacLab/main/source/how-to/add_sensors_on_robot.html
 
-연구 분야 일러스트 제작 프롬프트 (ImageGen)
+이전 연구 분야 일러스트 제작 프롬프트 (ImageGen, 현재 미사용)
 
 assets/images/research-sim/physical-ai.jpg
 Reimagine the two supplied NVIDIA Isaac Sim reference frames as a single original, publication-quality 2:1 wide research illustration for a university Physical AI lab. Reference 1 guides industrial digital-twin materials, modular structural scale and plausible lighting; reference 2 guides the anatomy and stance of an articulated simulation quadruped, not its screenshot UI. Compose a coherent new scene viewed from a low three-quarter engineering camera: a compact professional graphite and brushed-silver quadruped with restrained warm safety-amber upper plates, four complete articulated legs, clearly modeled actuator housings, a small forward RGB-D stereo camera and roof-mounted sensor, stepping up from a dark concrete floor onto a shallow precast concrete test slab. Center the complete robot at x50%, with strong profile separation, roughly 43 percent of frame width. Two front feet on the slab at slightly different depths, rear feet on the ground with believable contact shadows. A simulated building under construction surrounds it: concrete columns, steel frame, yellow safety railings, skylit bays, one neatly stacked pallet of materials, strong atmospheric perspective. The sensor's terrain estimate is visible only across the step and immediately around its feet as a small, sparse, evenly sampled grid of discrete cyan points conforming to the actual two levels, distinctly legible on the dark foreground ground. Show the whole robot body and provide room to walk. Neutral cool industrial daylight from clerestory windows, physically based ray-traced illumination, accurate material roughness, realistic joint proportions, deliberate clear composition, very fine engineering detail and nuanced light. Render as the crisp camera output of a high-end robotics simulation, not a photograph of a toy, not a blocky game asset. Restrained architectural palette of gunmetal, concrete grey and amber with small turquoise sensor samples. Pixelless high resolution, 2:1 wide canvas, important features central enough for a tighter mobile crop. No typography, text, logos, branding, emissive wires, giant grids, HUDs, split panels, people, interface chrome or watermark. It should immediately read as a robot perceiving terrain inside an accurately modeled virtual construction site.

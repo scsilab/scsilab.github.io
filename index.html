@@ -7,7 +7,9 @@
   <meta name="description" content="Spatial Computing for Sustainable Infrastructure Laboratory at Yonsei University. Research, people, publications, and news.">
   <title>SCSI Lab · Yonsei University</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=blue-1">
-  <link rel="stylesheet" href="assets/site.css?v=split-hero-1">
+  <link rel="stylesheet" href="assets/site.css?v=research-photos-1">
+  <link rel="preload" as="image" href="assets/media/geo-ai/geofm/aerial_object_detection.webp">
+  <link rel="preload" as="image" href="assets/images/physical-ai-platform/resmos-interface.webp">
   <script src="assets/site.js" defer></script>
 </head>
 <body data-page="home">
@@ -42,27 +44,25 @@
       <a class="hero-cta" href="research.html"><span class="grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Explore research</a>
     </div>
     <figure class="hero-figure hero-geo">
-      <img src="assets/images/hero-remote-sensing.webp"
-           srcset="assets/images/hero-remote-sensing-small.webp 640w, assets/images/hero-remote-sensing.webp 1448w"
-           sizes="(max-width: 800px) 50vw, (min-width: 1600px) calc(50vw - 16rem), 35vw"
-           width="1448" height="1086" fetchpriority="high"
-           alt="A false-color satellite image of a river basin transitions into 3D terrain and buildings. A cyan overlay highlights low-lying settlements along the river.">
-      <figcaption><span>Geo AI</span><small>Sample</small></figcaption>
+      <svg viewBox="1209 60 562 562" preserveAspectRatio="xMidYMid slice" role="img"
+           aria-label="GeoFM detections of buses and rooftop solar panels in an aerial image.">
+        <image href="assets/media/geo-ai/geofm/aerial_object_detection.webp" width="1800" height="691"/>
+      </svg>
+      <figcaption>Geo AI</figcaption>
     </figure>
     <figure class="hero-figure hero-physical">
-      <img src="assets/images/hero-construction-sim.webp"
-           srcset="assets/images/hero-construction-sim-small.webp 640w, assets/images/hero-construction-sim.webp 1448w"
-           sizes="(max-width: 800px) 50vw, (min-width: 1600px) calc(50vw - 16rem), 35vw"
-           width="1448" height="1086" fetchpriority="high"
-           alt="At a simulated construction site, a survey robot observes a column, a carrier follows a planned route with steel beams, and a humanoid guides a wall panel.">
-      <figcaption><span>Physical AI</span><small>Sample</small></figcaption>
+      <svg viewBox="490 15 600 426" preserveAspectRatio="xMidYMid slice" role="img"
+           aria-label="A Unitree G1 humanoid handles an object at a table in the RESMOS simulator.">
+        <image href="assets/images/physical-ai-platform/resmos-interface.webp" width="1280" height="686"/>
+      </svg>
+      <figcaption>Physical AI</figcaption>
     </figure>
   </section>
 
   <section class="about container" aria-labelledby="about-title">
     <h2 class="section-title" id="about-title">About the lab</h2>
     <div>
-      <p>We use 3D mapping and spatial data science to understand how the built environment changes and how infrastructure can be maintained.</p>
+      <p>We use robotics, 3D mapping, and spatial analysis to study construction sites, cities, and the environment.</p>
       <a class="text-link" href="people.html">Meet our people</a>
     </div>
   </section>
@@ -71,9 +71,25 @@
     <section aria-labelledby="news-title">
       <div class="section-bar"><h2 class="section-title" id="news-title">Latest news</h2><a class="text-link" href="news.html">All news</a></div>
       <ul class="entry-list">
-          <li><p class="entry-meta"><time datetime="2026-07-11">2026-07-11</time><span>Event</span></p><a href="events/2026-07-11-isprs-2026.html">ISPRS 2026</a></li>
-          <li><p class="entry-meta"><time datetime="2026-05-26">2026-05-26</time><span>Event</span></p><a href="events/2026-05-26-2026-spring-conference-of-the-korean-society-of-survey-geodesy-photogrammetry-and-cartography.html">2026 spring conference of the Korean Society of Survey, Geodesy, Photogrammetry and Cartography</a></li>
-        </ul>
+        <li>
+          <a class="news-entry" href="events/2026-07-11-isprs-2026.html">
+            <img src="assets/images/events/isprs-2026-02.webp" width="1680" height="1260" loading="lazy" decoding="async" alt="">
+            <span>
+              <span class="entry-meta"><time datetime="2026-07-11">2026-07-11</time><span>Event</span></span>
+              ISPRS 2026
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="news-entry" href="events/2026-05-26-2026-spring-conference-of-the-korean-society-of-survey-geodesy-photogrammetry-and-cartography.html">
+            <img src="assets/images/events/2026-spring-conference-of-the-korean-society-of-survey-geodesy-photogrammetry-and-car-01-thumb.webp" width="720" height="540" loading="lazy" decoding="async" alt="">
+            <span>
+              <span class="entry-meta"><time datetime="2026-05-26">2026-05-26</time><span>Event</span></span>
+              2026 spring conference of the Korean Society of Survey, Geodesy, Photogrammetry and Cartography
+            </span>
+          </a>
+        </li>
+      </ul>
     </section>
     <section aria-labelledby="publications-title">
       <div class="section-bar"><h2 class="section-title" id="publications-title">Recent publications</h2><a class="text-link" href="publications.html">All publications</a></div>
