@@ -38,7 +38,9 @@ GitHub Pages 배포 소스를 main 브랜치의 /(root)로 설정하면 main에 
 • Faculty는 확대 카드입니다. 교수 사진은 assets/images/people/joon-heo.webp, 이름·소속·연구 분야·교수실 연락처는 people.html의 faculty-info에 있습니다. 연락처를 변경할 때는 같은 페이지의 profile-001도 함께 수정합니다. 교수실 번호는 02-2123-5797, Join Us의 연구실 대표 번호는 02-2123-7479입니다.
 • 교수 카드의 View full faculty profile 링크는 faculty.html을 엽니다. 교수의 경력·학력·수상 이력을 수정할 때는 이 페이지와 people.html의 profile-001을 함께 갱신합니다.
 • 구성원을 추가할 때는 해당 그룹의 li 요소를 복사합니다. 카드의 data-profile 값과 연결된 template의 id를 서로 같은 새 값으로 지정해 주세요.
-• 홈 표지 왼쪽은 GeoFM 항공영상 객체 탐지 결과(aerial_object_detection.webp)의 예측 패널, 오른쪽은 RESMOS 화면(resmos-interface.webp)의 휴머노이드 시뮬레이션입니다. index.html에서 그림을 바꾸면 head의 preload 경로와 SVG image의 href를 함께 수정합니다.
+• 홈 표지는 연구실 이름을 고정하고 6초마다 양쪽 그림을 함께 넘깁니다. 첫 화면에는 Geo AI의 항공영상 객체 탐지 결과와 Physical AI의 RESMOS 시뮬레이션을 표시합니다. 두 번째 화면에는 Mapping Science의 건물 복원 과정과 Spatial Data Science의 인천 거리 원본 및 분석 결과를 표시합니다.
+• index.html의 hero-left와 hero-right에서 같은 순서의 링크가 한 쌍입니다. 각 링크는 해당 연구의 상세 페이지를 엽니다. 첫 화면 그림을 바꾸면 head의 preload 경로도 수정합니다. 자동 전환 간격은 assets/home-hero.js의 interval(밀리초)에서, 그림 크기와 배치는 assets/site.css에서 조정합니다.
+• 그림에 마우스를 올리면 자동 전환이 잠시 멈춥니다. 터치 화면에서 좌우로 밀거나 표지에 키보드 초점이 있을 때 좌우 방향키로 넘길 수 있습니다. Tab 키로 재생 버튼에 초점을 맞추면 버튼이 나타납니다. 기기에서 동작 줄이기를 설정하면 자동 전환이 꺼진 상태로 시작합니다.
 • 홈의 Latest news는 index.html의 news-entry에 행사 사진, 날짜, 제목, 상세 페이지 링크를 함께 넣습니다. 새 소식을 추가할 때 news.html의 행사 정보와 일치하는지 확인합니다.
 • Research 목록은 research.html에서 수정합니다. Physical AI에는 RESMOS 사족보행 시뮬레이션, Geo AI에는 토지피복 분류의 원본과 예측 패널, Mapping Science에는 건물 3D 복원 단계, Spatial Data Science에는 거리 영상 분할 결과를 표시합니다. 거리 영상의 논문 출처와 라이선스는 research/spatial-data-science.html의 그림 아래에 있습니다.
 • 표지와 연구 카드는 상세 페이지의 WebP 원본을 공유합니다. 그림의 일부만 표시할 때 SVG의 viewBox에 원본 픽셀 기준으로 왼쪽 위치, 위쪽 위치, 너비, 높이를 차례로 지정합니다. 원본 교체 시 image의 실제 크기와 SVG의 aria-label 또는 img의 alt를 확인합니다.

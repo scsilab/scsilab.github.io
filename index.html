@@ -7,10 +7,11 @@
   <meta name="description" content="Spatial Computing for Sustainable Infrastructure Laboratory at Yonsei University. Research, people, publications, and news.">
   <title>SCSI Lab · Yonsei University</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=blue-1">
-  <link rel="stylesheet" href="assets/site.css?v=research-photos-1">
+  <link rel="stylesheet" href="assets/site.css?v=research-slides-1">
   <link rel="preload" as="image" href="assets/media/geo-ai/geofm/aerial_object_detection.webp">
   <link rel="preload" as="image" href="assets/images/physical-ai-platform/resmos-interface.webp">
   <script src="assets/site.js" defer></script>
+  <script src="assets/home-hero.js" defer></script>
 </head>
 <body data-page="home">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -42,21 +43,47 @@
       <p class="lab-fullname">Spatial Computing for Sustainable Infrastructure Laboratory</p>
       <p class="affiliation">Department of Civil and Environmental Engineering</p>
       <a class="hero-cta" href="research.html"><span class="grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Explore research</a>
+      <button class="hero-pause" type="button" hidden>Pause slideshow</button>
     </div>
-    <figure class="hero-figure hero-geo">
-      <svg viewBox="1209 60 562 562" preserveAspectRatio="xMidYMid slice" role="img"
-           aria-label="GeoFM detections of buses and rooftop solar panels in an aerial image.">
-        <image href="assets/media/geo-ai/geofm/aerial_object_detection.webp" width="1800" height="691"/>
-      </svg>
-      <figcaption>Geo AI</figcaption>
-    </figure>
-    <figure class="hero-figure hero-physical">
-      <svg viewBox="490 15 600 426" preserveAspectRatio="xMidYMid slice" role="img"
-           aria-label="A Unitree G1 humanoid handles an object at a table in the RESMOS simulator.">
-        <image href="assets/images/physical-ai-platform/resmos-interface.webp" width="1280" height="686"/>
-      </svg>
-      <figcaption>Physical AI</figcaption>
-    </figure>
+    <div class="hero-figure hero-left">
+      <a href="research/geo-ai.html" aria-label="Geo AI">
+        <svg viewBox="1209 60 562 562" preserveAspectRatio="xMidYMid slice" role="img"
+             aria-label="GeoFM detections of buses and rooftop solar panels in an aerial image.">
+          <image href="assets/media/geo-ai/geofm/aerial_object_detection.webp" width="1800" height="691"/>
+        </svg>
+        <span class="hero-label">Geo AI</span>
+      </a>
+      <a class="hero-building" href="research/mapping-science.html" aria-label="Mapping Science" hidden inert>
+        <svg viewBox="0 0 316 385" role="img" aria-label="The same building façade as a wireframe on the left and a reconstructed 3D model on the right.">
+          <!-- Align the two views of the façade at the center of the building. -->
+          <defs>
+            <clipPath id="hero-wireframe"><rect width="158" height="385"/></clipPath>
+            <clipPath id="hero-model"><rect x="158" width="158" height="385"/></clipPath>
+          </defs>
+          <image href="assets/images/mapping-science/building-reconstruction.webp" width="1021" height="403" x="-338" y="-2" clip-path="url(#hero-wireframe)"/>
+          <image href="assets/images/mapping-science/building-reconstruction.webp" width="1021" height="403" x="-686" y="-2" clip-path="url(#hero-model)"/>
+        </svg>
+        <span class="hero-label">Mapping Science</span>
+      </a>
+    </div>
+    <div class="hero-figure hero-right">
+      <a class="hero-robot" href="research/physical-ai.html" aria-label="Physical AI">
+        <svg viewBox="490 15 600 426" preserveAspectRatio="xMidYMid slice" role="img"
+             aria-label="A Unitree G1 humanoid handles an object at a table in the RESMOS simulator.">
+          <image href="assets/images/physical-ai-platform/resmos-interface.webp" width="1280" height="686"/>
+        </svg>
+        <span class="hero-label">Physical AI</span>
+      </a>
+      <a class="hero-street" href="research/spatial-data-science.html" aria-label="Spatial Data Science" hidden inert>
+        <svg viewBox="20 25 815 472" preserveAspectRatio="xMidYMin slice" role="img" aria-label="A street in Incheon.">
+          <image href="assets/images/spatial-data-science/street-view-segmentation-joo-2026.webp" width="1720" height="1160"/>
+        </svg>
+        <svg viewBox="845 25 815 472" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Segmentation of the same street highlighting buildings, pavement, and trees.">
+          <image href="assets/images/spatial-data-science/street-view-segmentation-joo-2026.webp" width="1720" height="1160"/>
+        </svg>
+        <span class="hero-label">Spatial Data Science</span>
+      </a>
+    </div>
   </section>
 
   <section class="about container" aria-labelledby="about-title">
