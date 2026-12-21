@@ -46,7 +46,7 @@ GitHub Pages 배포 소스를 main 브랜치의 /(root)로 설정하면 main에 
 • 표지와 연구 카드는 상세 페이지의 WebP 원본을 공유합니다. 그림의 일부만 표시할 때 SVG의 viewBox에 원본 픽셀 기준으로 왼쪽 위치, 위쪽 위치, 너비, 높이를 차례로 지정합니다. 원본 교체 시 image의 실제 크기와 SVG의 aria-label 또는 img의 alt를 확인합니다.
 • Geo AI의 네 연구 주제는 research/geo-ai.html, 전용 스타일은 assets/geo-ai.css, 영상 미리보기와 슬라이드 전환은 assets/geo-ai-preview.js, 그림과 영상은 assets/media/geo-ai에서 수정합니다. Research 목록의 Geo AI 카드 문구는 research.html에서 수정합니다.
 • Mapping Science와 Spatial Data Science의 원문과 캡션은 각각 research/mapping-science.html, research/spatial-data-science.html에서 수정합니다. 두 페이지의 도표는 assets/images/mapping-science와 assets/images/spatial-data-science에, 원본 패널은 assets/images/research-panels에 있습니다. Geo AI와 두 페이지는 연구 목표 번호, 주제와 소제목, 도표, Research summary 순서를 공유합니다. 도표 확대는 assets/research-diagrams.js와 assets/research-diagrams.css에서 관리합니다.
-• research/physical-ai.html에서 Physical AI Platform의 RESMOS 데모와 요약을 수정합니다. 두 번째 연구 목표인 Vision-based Robot Learning은 제목만 표시합니다.
+• research/physical-ai.html에서 Physical AI Platform과 Vision-based Robot Learning의 연구 소개를 수정합니다. 주행 영상과 미리보기 이미지는 assets/media/physical-ai에 있습니다. 시뮬레이션은 simulation, 실제 Go2 실험은 field 그룹에서 영상과 캡션을 관리합니다. 영상 교체 시 src, poster, 재생 시간과 영문 설명도 확인합니다. 전용 스타일과 영상 전환은 assets/physical-ai.css와 assets/physical-ai.js에서 수정합니다.
 • 같은 이름으로 이미지 파일을 교체할 수 있습니다. 형식이나 이름을 바꾸면 해당 HTML의 img 요소에서 src와 대체 설명인 alt도 수정해 주세요.
 • 방문 통계는 assets/site.js에서 연구실 전용 GA4 웹 스트림(G-NRW3P0HHJW)으로 연결합니다. 공개 주소 https://scsilab.github.io 에서만 기본 Google 태그가 동작하며, 방문자와 페이지 조회는 GA4 보고서에서 확인합니다. 향상된 측정 항목은 해당 웹 스트림에서 관리합니다.
 • 기본 배색은 네이비 헤더(#102650), 코발트 블루 링크(#2353b6), 옅은 블루 배경(#edf2fa)입니다. 공통 색상과 글꼴은 assets/site.css 상단의 :root에서, 메뉴 동작은 assets/site.js에서 수정합니다.
