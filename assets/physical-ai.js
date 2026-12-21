@@ -1,30 +1,18 @@
 (() => {
   const section = document.getElementById('vision-based-robot-learning');
-  const videos = Array.from(section.querySelectorAll('video'));
+  const playback = section.querySelector('#navigation-playback');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !motion.matches;
 
-  for (const video of videos) {
-    const cover = video.nextElementSibling;
-    cover.addEventListener('click', () => {
-      cover.hidden = true;
-      video.controls = true;
-      video.play().catch(() => {
-        if (video.paused) {
-          video.controls = false;
-          cover.hidden = false;
-        }
-      });
-      video.focus({ preventScroll: true });
-    });
+  function updatePreview(scene) {
+    const source = scene.querySelector('picture source');
+    source.media = playing && !scene.hidden ? 'all' : 'not all';
+  }
 
-    video.addEventListener('play', () => {
-      cover.hidden = true;
-      video.controls = true;
-      videos.forEach(other => {
-        if (other !== video) other.pause();
-      });
-    });
-    video.controls = false;
-    cover.hidden = false;
+  function setPlayback(enabled) {
+    playing = enabled;
+    section.querySelectorAll('.run-group figure').forEach(updatePreview);
+    playback.textContent = playing ? 'Pause previews' : 'Play previews';
   }
 
   for (const group of section.querySelectorAll('.run-group')) {
@@ -35,8 +23,8 @@
     function show(step) {
       index = (index + step + scenes.length) % scenes.length;
       scenes.forEach((scene, i) => {
-        if (i !== index) scene.querySelector('video').pause();
         scene.hidden = i !== index;
+        updatePreview(scene);
       });
       status.textContent = (index + 1) + ' / ' + scenes.length;
     }
@@ -46,4 +34,9 @@
     show(0);
     picker.hidden = false;
   }
+
+  setPlayback(playing);
+  playback.hidden = false;
+  playback.addEventListener('click', () => setPlayback(!playing));
+  motion.addEventListener('change', event => setPlayback(!event.matches));
 })();

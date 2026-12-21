@@ -7,8 +7,8 @@
   <title>Physical AI · Research · SCSI Lab</title>
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg?v=blue-1">
   <link rel="stylesheet" href="../assets/site.css?v=resmos-2">
-  <link rel="stylesheet" href="../assets/physical-ai.css?v=topics-1">
-  <script src="../assets/physical-ai.js?v=topics-1" defer></script>
+  <link rel="stylesheet" href="../assets/physical-ai.css?v=navigation-gif-1">
+  <script src="../assets/physical-ai.js?v=navigation-gif-1" defer></script>
   <script src="../assets/site.js" defer></script>
   <script src="../assets/platform-previews.js" defer></script>
 </head>
@@ -77,68 +77,69 @@
       <h2 id="objective-2"><span class="objective-number">Research Topic 2</span> Vision-based Robot Learning</h2>
       <div class="platform-heading">
         <h3>Sim-to-real navigation with the Unitree Go2</h3>
+        <button type="button" id="navigation-playback" aria-controls="navigation-clips" hidden>Pause previews</button>
       </div>
-      <div class="platform-clips navigation-examples">
+      <div class="platform-clips navigation-examples" id="navigation-clips">
         <div class="run-group simulation" role="group" aria-label="Navigation in RESMOS">
           <figure id="cafe">
-            <div class="run-player">
-              <video controls muted playsinline preload="none" poster="../assets/media/physical-ai/cafe.jpg"
-                  src="../assets/media/physical-ai/cafe.mp4" aria-label="a simulated quadruped moving between café tables and a counter with color and depth views"></video>
-              <button class="run-start" type="button" hidden aria-label="Play a simulated quadruped moving between café tables and a counter with color and depth views">
-                <span class="run-play"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>0:20</span>
-              </button>
-            </div>
+            <a class="run-player" href="../assets/media/physical-ai/cafe.mp4" target="_blank" rel="noopener"
+                aria-label="Watch the full café simulation in a new tab" title="Watch full video in a new tab">
+              <picture>
+                <source media="(prefers-reduced-motion: no-preference)" srcset="../assets/media/physical-ai/cafe.gif" type="image/gif">
+                <img src="../assets/media/physical-ai/cafe.jpg" loading="lazy" alt="A simulated quadruped walks between café tables and a counter in RESMOS.">
+              </picture>
+            </a>
             <figcaption><h4>Café navigation in RESMOS</h4></figcaption>
           </figure>
           <figure id="apartment">
-            <div class="run-player">
-              <video controls muted playsinline preload="none" poster="../assets/media/physical-ai/apartment.jpg"
-                  src="../assets/media/physical-ai/apartment.mp4" aria-label="a simulated quadruped walking around an armchair with color and depth views"></video>
-              <button class="run-start" type="button" hidden aria-label="Play a simulated quadruped walking around an armchair with color and depth views">
-                <span class="run-play"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>0:20</span>
-              </button>
-            </div>
+            <a class="run-player" href="../assets/media/physical-ai/apartment.mp4" target="_blank" rel="noopener"
+                aria-label="Watch the full living room simulation in a new tab" title="Watch full video in a new tab">
+              <picture>
+                <source media="not all" srcset="../assets/media/physical-ai/apartment.gif" type="image/gif">
+                <img src="../assets/media/physical-ai/apartment.jpg" loading="lazy" alt="A simulated quadruped turns around an armchair in RESMOS.">
+              </picture>
+            </a>
             <figcaption><h4>Furniture avoidance in RESMOS</h4></figcaption>
           </figure>
-          <div class="run-picker" role="group" aria-label="Navigation in RESMOS videos" hidden>
-            <button type="button" data-step="-1" aria-label="Previous simulation video">‹</button>
+          <div class="run-picker" role="group" aria-label="Simulation previews" hidden>
+            <button type="button" data-step="-1" aria-label="Previous simulation preview">‹</button>
             <span aria-live="polite" aria-atomic="true">1 / 2</span>
-            <button type="button" data-step="1" aria-label="Next simulation video">›</button>
+            <button type="button" data-step="1" aria-label="Next simulation preview">›</button>
           </div>
         </div>
         <div class="run-group field" role="group" aria-label="Experiments with the Unitree Go2">
           <figure id="obstacle">
-            <div class="run-player">
-              <video controls muted playsinline preload="none" poster="../assets/media/physical-ai/obstacle.jpg"
-                  src="../assets/media/physical-ai/obstacle.mp4" aria-label="Go2 obstacle avoidance with onboard RGB, depth and trajectory views"></video>
-              <button class="run-start" type="button" hidden aria-label="Play Go2 obstacle avoidance with onboard RGB, depth and trajectory views">
-                <span class="run-play"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>0:37</span>
-              </button>
-              <div class="run-labels" aria-hidden="true"><span>Go2</span><span>RGB</span><span>Depth</span><span>Trajectory</span></div>
-            </div>
+            <a class="run-player" href="../assets/media/physical-ai/obstacle.mp4" target="_blank" rel="noopener"
+                aria-label="Watch the full obstacle avoidance trial in a new tab" title="Watch full video in a new tab">
+              <picture>
+                <source media="(prefers-reduced-motion: no-preference)" srcset="../assets/media/physical-ai/obstacle.gif" type="image/gif">
+                <img src="../assets/media/physical-ai/obstacle.jpg" loading="lazy" alt="The Go2 steers around boxes alongside its color camera view, depth map and predicted path.">
+              </picture>
+              <span class="run-labels" aria-hidden="true"><span>Go2</span><span>RGB</span><span>Depth</span><span>Trajectory</span></span>
+            </a>
             <figcaption><h4>Obstacle avoidance on the Go2</h4></figcaption>
           </figure>
           <figure id="corridor">
-            <div class="run-player">
-              <video controls muted playsinline preload="none" poster="../assets/media/physical-ai/corridor.jpg"
-                  src="../assets/media/physical-ai/corridor.mp4" aria-label="Go2 corridor navigation with onboard RGB, depth and trajectory views"></video>
-              <button class="run-start" type="button" hidden aria-label="Play Go2 corridor navigation with onboard RGB, depth and trajectory views">
-                <span class="run-play"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>0:42</span>
-              </button>
-              <div class="run-labels" aria-hidden="true"><span>Go2</span><span>RGB</span><span>Depth</span><span>Trajectory</span></div>
-            </div>
+            <a class="run-player" href="../assets/media/physical-ai/corridor.mp4" target="_blank" rel="noopener"
+                aria-label="Watch the full corridor navigation trial in a new tab" title="Watch full video in a new tab">
+              <picture>
+                <source media="not all" srcset="../assets/media/physical-ai/corridor.gif" type="image/gif">
+                <img src="../assets/media/physical-ai/corridor.jpg" loading="lazy" alt="The Go2 turns into a corridor alongside its color camera view, depth map and predicted path.">
+              </picture>
+              <span class="run-labels" aria-hidden="true"><span>Go2</span><span>RGB</span><span>Depth</span><span>Trajectory</span></span>
+            </a>
             <figcaption><h4>Corridor navigation on the Go2</h4></figcaption>
           </figure>
-          <div class="run-picker" role="group" aria-label="Experiments with the Unitree Go2 videos" hidden>
-            <button type="button" data-step="-1" aria-label="Previous field video">‹</button>
+          <div class="run-picker" role="group" aria-label="Go2 previews" hidden>
+            <button type="button" data-step="-1" aria-label="Previous Go2 preview">‹</button>
             <span aria-live="polite" aria-atomic="true">1 / 2</span>
-            <button type="button" data-step="1" aria-label="Next field video">›</button>
+            <button type="button" data-step="1" aria-label="Next Go2 preview">›</button>
           </div>
         </div>
       </div>
       <div class="objective-summary">
         <h3>Research summary</h3>
-        <p>We train a navigation policy in RESMOS and deploy it on a Unitree Go2. The policy uses color and depth images to predict a path around obstacles. We test how the robot follows that path as it steers around boxes in a 13-meter corridor.</p>
+        <p>We study how robots can use color and depth images to navigate unfamiliar buildings. Our work focuses on transferring navigation skills from simulation to the real world, where robots must adapt to new layouts and unexpected obstacles.</p>
       </div>
     </section>
     <nav class="research-return" aria-label="Research navigation"><a class="text-link" href="../research.html#physical-ai">Back to research areas</a></nav>
