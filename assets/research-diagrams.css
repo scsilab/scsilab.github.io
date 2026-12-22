@@ -26,7 +26,7 @@ button.diagram::after {
   border-radius: 3px;
   background: white;
   color: var(--accent);
-  font: 1.15rem/1 system-ui, sans-serif;
+  font: 1.15rem/1 var(--sans);
 }
 button.diagram:is(:hover,:focus-visible)::after { background: var(--accent-soft); }
 html:has(#diagram-viewer[open]) { overflow: hidden; }
