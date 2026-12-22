@@ -87,8 +87,6 @@ button { font: inherit; color: inherit; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.7rem; }
 .hero-cta { display: inline-flex; align-items: center; gap: .68rem; background: #3265d0; color: #fff; text-decoration: none; font-size: .91rem; font-weight: 650; padding: .67rem 1.08rem; min-height: 2.75rem; border-radius: 3px; }
 .hero-cta:hover { background: #346ce0; }
-.hero-contact { background: transparent; border: 1px solid var(--on-dark-accent); padding-block: .6rem; }
-.hero-contact:hover { background: #203c69; border-color: white; }
 @media (max-width: 1100px) {
   .hero-cta { gap: .5rem; padding-inline: .7rem; }
 }
