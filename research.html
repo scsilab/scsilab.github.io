@@ -7,7 +7,7 @@
   <meta name="description" content="Explore Physical AI, Geo AI, Mapping Science, and Spatial Data Science at SCSI Lab, Yonsei University.">
   <title>Research · SCSI Lab</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=blue-1">
-  <link rel="stylesheet" href="assets/site.css?v=research-photos-1">
+  <link rel="stylesheet" href="assets/site.css?v=research-sim-to-real-1">
   <script src="assets/site.js" defer></script>
   <script src="assets/research.js" defer></script>
 </head>
@@ -44,10 +44,52 @@
   <section class="research-index container" aria-label="Research areas">
     <div class="research-grid">
       <a class="research-card" id="physical-ai" data-research-slug="physical-ai" href="research/physical-ai.html" aria-labelledby="card-physical-ai">
-        <div class="card-image" id="infrastructure">
-          <img src="assets/media/physical-ai/humanoid.jpg" width="960" height="540" alt="A simulated humanoid moves a cylinder beside the view from its own camera.">
+        <div class="card-image transfer-cover" id="infrastructure" role="img"
+             aria-label="A simulated Go2 and a real Go2 navigating around obstacles, each shown above its RGB and depth camera views.">
+          <!-- Reuse the two Sim-to-Real video posters, showing the robot and its matching sensor inputs. -->
+          <div class="transfer-panel">
+            <span class="transfer-frame">
+              <svg viewBox="143 664 302 302" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <image href="assets/media/physical-ai/go2-simulation.jpg" width="960" height="1080"/>
+              </svg>
+            </span>
+            <span class="transfer-frame camera">
+              <svg viewBox="496 585 442 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <image href="assets/media/physical-ai/go2-simulation.jpg" width="960" height="1080"/>
+              </svg>
+              <span class="transfer-label">RGB</span>
+            </span>
+            <span class="transfer-frame camera">
+              <svg viewBox="496 856 442 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <image href="assets/media/physical-ai/go2-simulation.jpg" width="960" height="1080"/>
+              </svg>
+              <span class="transfer-label">Depth</span>
+            </span>
+            <span class="transfer-label">In Simulation</span>
+          </div>
+          <span class="transfer-bridge" aria-hidden="true"></span>
+          <div class="transfer-panel">
+            <span class="transfer-frame">
+              <svg viewBox="3 201 302 302" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <image href="assets/media/physical-ai/go2-real-world.jpg" width="960" height="1080"/>
+              </svg>
+            </span>
+            <span class="transfer-frame camera">
+              <svg viewBox="329 34 286 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <image href="assets/media/physical-ai/go2-real-world.jpg" width="960" height="1080"/>
+              </svg>
+              <span class="transfer-label">RGB</span>
+            </span>
+            <span class="transfer-frame camera">
+              <svg viewBox="652 34 286 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <image href="assets/media/physical-ai/go2-real-world.jpg" width="960" height="1080"/>
+              </svg>
+              <span class="transfer-label">Depth</span>
+            </span>
+            <span class="transfer-label">Real-world trials</span>
+          </div>
         </div>
-        <div class="card-copy"><h2 id="card-physical-ai">Physical AI</h2><p>Training robots to walk and handle objects in simulated environments using RESMOS.</p></div>
+        <div class="card-copy"><h2 id="card-physical-ai">Physical AI</h2><p>Training robots in simulation, guiding their actions with visual feedback, and testing their skills in the real world.</p></div>
       </a>
       <a class="research-card" id="geo-ai" data-research-slug="geoai" href="research/geo-ai.html" aria-labelledby="card-geo-ai">
         <div class="card-image" id="terrain-sensing">
