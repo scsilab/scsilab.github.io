@@ -84,8 +84,14 @@ button { font: inherit; color: inherit; }
 .hero h1 { font: 400 clamp(4.25rem,6.5vw,7rem)/1.03 var(--sans); letter-spacing: -.048em; margin: .8rem 0 .85rem; }
 .lab-fullname { font-size: clamp(1.16rem,1.5vw,1.55rem); line-height: 1.36; font-weight: 450; letter-spacing: -.024em; max-width: 22em; text-wrap: balance; }
 .affiliation { margin-top: .85rem; font-size: .94rem; line-height: 1.5; color: var(--on-dark-muted); max-width: 25em; text-wrap: balance; }
-.hero-cta { display: inline-flex; align-items: center; gap: .68rem; background: #3265d0; color: #fff; text-decoration: none; font-size: .91rem; font-weight: 650; padding: .67rem 1.08rem; margin-top: 1.7rem; border-radius: 3px; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.7rem; }
+.hero-cta { display: inline-flex; align-items: center; gap: .68rem; background: #3265d0; color: #fff; text-decoration: none; font-size: .91rem; font-weight: 650; padding: .67rem 1.08rem; min-height: 2.75rem; border-radius: 3px; }
 .hero-cta:hover { background: #346ce0; }
+.hero-contact { background: transparent; border: 1px solid var(--on-dark-accent); padding-block: .6rem; }
+.hero-contact:hover { background: #203c69; border-color: white; }
+@media (max-width: 1100px) {
+  .hero-cta { gap: .5rem; padding-inline: .7rem; }
+}
 .grid-icon { width: .88rem; height: .88rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
 .grid-icon i { border: 1px solid currentColor; }
 .hero-label { position: absolute; z-index: 1; bottom: clamp(1rem,2vw,2rem); font: 500 clamp(1.2rem,1.6vw,1.65rem)/1.2 var(--sans); text-shadow: 0 1px 5px #07152ca8; }
@@ -353,7 +359,7 @@ button { font: inherit; color: inherit; }
   .hero h1 { font-size: clamp(3.6rem,15vw,5rem); margin-top: .7rem; margin-bottom: .62rem; }
   .lab-fullname { font-size: 1.15rem; max-width: 23rem; }
   .affiliation { font-size: .91rem; max-width: 24rem; margin-top: .75rem; }
-  .hero-cta { margin-top: 1.25rem; }
+  .hero-actions { margin-top: 1.25rem; }
   .about { display: block; padding-top: 2.45rem; }
   .about p { margin-top: .9rem; }
   .section-title { font-size: 2.2rem; }
