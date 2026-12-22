@@ -7,8 +7,8 @@
   <title>Physical AI · Research · SCSI Lab</title>
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg?v=blue-1">
   <link rel="stylesheet" href="../assets/site.css?v=resmos-2">
-  <link rel="stylesheet" href="../assets/physical-ai.css?v=sensor-2">
-  <script src="../assets/physical-ai.js?v=sensor-2" defer></script>
+  <link rel="stylesheet" href="../assets/physical-ai.css?v=split-1">
+  <script src="../assets/physical-ai.js?v=split-1" defer></script>
   <script src="../assets/site.js" defer></script>
   <script src="../assets/platform-previews.js" defer></script>
 </head>
@@ -82,7 +82,7 @@
       <div class="platform-clips learning-examples" id="learning-clips">
         <figure id="shadow-hand">
           <a class="run-player" href="../assets/media/physical-ai/shadow-hand.mp4" target="_blank" rel="noopener"
-              aria-label="Watch the full Shadow Hand simulation in a new tab" title="Watch full video in a new tab">
+              aria-label="Watch the SCSI Lab reproduction of the NVIDIA Shadow Hand simulation in a new tab" title="Watch full video in a new tab">
             <picture>
               <source media="(prefers-reduced-motion: no-preference)" srcset="../assets/media/physical-ai/shadow-hand.gif" type="image/gif">
               <img src="../assets/media/physical-ai/shadow-hand.jpg" loading="lazy" alt="A robotic hand rotates a cube beside the RGB image used by its control policy.">
@@ -92,11 +92,14 @@
               <span>RGB camera</span>
             </span>
           </a>
-          <figcaption><h4>Reorienting a cube (Shadow Hand)</h4></figcaption>
+          <figcaption>
+            <h4>Reorienting a cube</h4>
+            <p class="reproduction-credit">Reproduced by SCSI Lab</p>
+          </figcaption>
         </figure>
         <figure id="humanoid">
           <a class="run-player" href="../assets/media/physical-ai/humanoid.mp4" target="_blank" rel="noopener"
-              aria-label="Watch the full VIRAL simulation in a new tab" title="Watch full video in a new tab">
+              aria-label="Watch the SCSI Lab reproduction of the NVIDIA VIRAL simulation in a new tab" title="Watch full video in a new tab">
             <picture>
               <source media="(prefers-reduced-motion: no-preference)" srcset="../assets/media/physical-ai/humanoid.gif" type="image/gif">
               <img src="../assets/media/physical-ai/humanoid.jpg" loading="lazy" alt="A humanoid moves cylinders beside the view from its own camera.">
@@ -106,7 +109,10 @@
               <span>First-person camera</span>
             </span>
           </a>
-          <figcaption><h4>Moving objects with a humanoid (VIRAL)</h4></figcaption>
+          <figcaption>
+            <h4>Moving objects with a humanoid</h4>
+            <p class="reproduction-credit">Reproduced by SCSI Lab</p>
+          </figcaption>
         </figure>
         <figure id="arm">
           <a class="run-player" href="../assets/media/physical-ai/arm.mp4" target="_blank" rel="noopener"
@@ -120,7 +126,7 @@
               <span>Base camera</span>
             </span>
           </a>
-          <figcaption><h4>Picking up and placing a sphere (ManiSkill3)</h4></figcaption>
+          <figcaption><h4>Picking up and placing a sphere</h4></figcaption>
         </figure>
         <figure id="tactile">
           <a class="run-player" href="../assets/media/physical-ai/tactile.mp4" target="_blank" rel="noopener"
@@ -134,7 +140,7 @@
               <span>Touch + wrist camera</span>
             </span>
           </a>
-          <figcaption><h4>Peg placement with vision and touch (TacSL)</h4></figcaption>
+          <figcaption><h4>Peg placement with vision and touch</h4></figcaption>
         </figure>
       </div>
       <div class="objective-summary">
@@ -142,34 +148,31 @@
         <p>We study how robots learn to adjust their actions based on what they see. This ability is especially important on construction sites, where conditions change as work progresses.</p>
       </div>
     </section>
-    <section class="research-objective" id="sim-to-real" aria-labelledby="objective-3" data-topic-previews>
+    <section class="research-objective" id="sim-to-real" aria-labelledby="objective-3">
       <h2 id="objective-3"><span class="objective-number">Research Topic 3</span> Sim-to-Real</h2>
       <div class="platform-heading">
         <h3>Training in simulation and testing on real robots</h3>
-        <button type="button" id="navigation-playback" class="topic-playback" aria-controls="navigation-clips" hidden>Pause previews</button>
+        <button type="button" id="navigation-playback" class="topic-playback" aria-controls="simulation-video real-world-video" hidden>Play both</button>
       </div>
-      <div class="platform-clips navigation-examples" id="navigation-clips">
-        <figure id="obstacle">
-          <a class="run-player" href="../assets/media/physical-ai/obstacle.mp4" target="_blank" rel="noopener"
-              aria-label="Watch the full obstacle avoidance trial in a new tab" title="Watch full video in a new tab">
-            <picture>
-              <source media="(prefers-reduced-motion: no-preference)" srcset="../assets/media/physical-ai/obstacle.gif" type="image/gif">
-              <img src="../assets/media/physical-ai/obstacle.jpg" loading="lazy" alt="The Go2 steers around boxes alongside its color camera view, depth map and predicted path.">
-            </picture>
-            <span class="run-labels" aria-hidden="true"><span>Go2</span><span>RGB</span><span>Depth</span><span>Trajectory</span></span>
-          </a>
-          <figcaption><h4>Obstacle avoidance</h4></figcaption>
+      <div class="transfer-comparison" id="navigation-clips">
+        <figure>
+          <figcaption>In Simulation</figcaption>
+          <video id="simulation-video" width="960" height="1080" controls muted loop playsinline preload="none"
+              src="../assets/media/physical-ai/go2-simulation.mp4" poster="../assets/media/physical-ai/go2-simulation.jpg"
+              aria-label="Two simulated Go2 navigation runs with RGB and depth camera views.">
+            <a href="../assets/media/physical-ai/go2-simulation.mp4">Watch the simulations</a>
+          </video>
         </figure>
-        <figure id="corridor">
-          <a class="run-player" href="../assets/media/physical-ai/corridor.mp4" target="_blank" rel="noopener"
-              aria-label="Watch the full corridor navigation trial in a new tab" title="Watch full video in a new tab">
-            <picture>
-              <source media="(prefers-reduced-motion: no-preference)" srcset="../assets/media/physical-ai/corridor.gif" type="image/gif">
-              <img src="../assets/media/physical-ai/corridor.jpg" loading="lazy" alt="The Go2 turns into a corridor alongside its color camera view, depth map and predicted path.">
-            </picture>
-            <span class="run-labels" aria-hidden="true"><span>Go2</span><span>RGB</span><span>Depth</span><span>Trajectory</span></span>
-          </a>
-          <figcaption><h4>Corridor navigation</h4></figcaption>
+        <svg class="transfer-arrow" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <path d="M3 16h25m-10-10 10 10-10 10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <figure>
+          <figcaption>Real-world trials</figcaption>
+          <video id="real-world-video" width="960" height="1080" controls muted loop playsinline preload="none"
+              src="../assets/media/physical-ai/go2-real-world.mp4" poster="../assets/media/physical-ai/go2-real-world.jpg"
+              aria-label="Go2 obstacle avoidance and corridor navigation trials with RGB, depth and trajectory views.">
+            <a href="../assets/media/physical-ai/go2-real-world.mp4">Watch the real-world trials</a>
+          </video>
         </figure>
       </div>
       <div class="objective-summary">
