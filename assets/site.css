@@ -36,8 +36,7 @@ button { font: inherit; color: inherit; }
 .site-header { position: relative; z-index: 5; background: var(--navy); color: var(--on-dark); border-bottom: 1px solid #2b4269; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 4.6rem; }
 .brand, .brand-lockup { display: inline-flex; align-items: center; gap: .68rem; text-decoration: none; }
-.brand img, .brand-lockup img { width: 2.35rem; height: 2.35rem; }
-.brand-name { font: 700 1.45rem/1 var(--sans); letter-spacing: -.055em; }
+.brand img, .brand-lockup img { width: 9rem; height: auto; }
 .brand-affiliation { font: 600 .75rem/1.3 var(--sans); color: var(--on-dark-muted); border-left: 1px solid #547097; padding-left: .88rem; margin-left: .16rem; }
 .site-header nav { align-self: stretch; display: flex; gap: clamp(1.25rem, 2.55vw, 2.8rem); }
 .site-header nav a { position: relative; display: flex; align-items: center; color: var(--on-dark-muted); text-decoration: none; font-size: .925rem; font-weight: 550; }
@@ -225,8 +224,6 @@ button { font: inherit; color: inherit; }
 .news-entry img { width: 100%; height: auto; border-radius: 3px; }
 .site-footer { background: var(--midnight); color: var(--on-dark); padding-block: 3rem 2.5rem; }
 .footer-inner { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 3rem; }
-.brand-lockup .brand-name { font-size: 1.5rem; }
-.site-header .brand img, .brand-lockup img { filter: brightness(0) invert(1); }
 .footer-lab p { max-width: 24rem; margin-top: 1rem; }
 .site-footer h2, .site-footer h3 { font-size: 1rem; font-weight: 650; margin-bottom: .58rem; }
 .site-footer p, .site-footer address { font: normal .94rem/1.7 var(--sans); color: var(--on-dark-muted); }
@@ -323,8 +320,7 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 800px) {
   .header-inner { min-height: 4.1rem; gap: .6rem; flex-wrap: wrap; }
-  .brand img { width: 2.05rem; height: 2.05rem; }
-  .brand-name { font-size: 1.33rem; }
+  .brand img { width: 8rem; }
   .site-header nav { display: flex; flex-wrap: wrap; gap: .1rem 1rem; padding-bottom: .5rem; }
   .site-header nav a { min-height: 2.6rem; }
   .site-header nav a[aria-current]::after { bottom: .25rem; }

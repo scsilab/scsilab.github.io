@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 535 102" width="535" height="102" fill="#ffffff" role="img" aria-label="SCSI Lab">
+  <path d="M100 0V28H31V38H74Q100 38 100 63V75Q100 100 74 100H0V72H69V62H26Q0 62 0 37V25Q0 0 26 0Z"/>
+  <g transform="translate(106 0)">
+    <path d="M96 0V28H31V72H98L89 100H26Q0 100 0 75V25Q0 0 26 0Z"/>
+  </g>
+  <g transform="translate(208 0)">
+    <path d="M100 0V28H31V38H74Q100 38 100 63V75Q100 100 74 100H-5L4 72H69V62H26Q0 62 0 37V25Q0 0 26 0Z"/>
+  </g>
+  <g transform="translate(314 0)">
+    <path d="M0 31H34V100H0Z"/>
+    <path d="M0 0H34V24H0Z" fill="#7fc6ff"/>
+  </g>
+  <g fill="none" stroke="#7fc6ff" stroke-width="9.5">
+    <path d="M374 26V95H417 M427 47H453Q467 47 467 61V95H437Q424 95 424 83Q424 71 437 71H467 M485 24V95H515Q529 95 529 81V61Q529 47 515 47H485"/>
+  </g>
+</svg>
