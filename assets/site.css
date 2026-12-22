@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "SUIT";
-  src: url("fonts/SUIT-Variable.woff2") format("woff2");
+  font-family: "Pretendard";
+  src: url("fonts/PretendardVariable.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -23,7 +23,7 @@
   --on-dark: #f5f8ff;
   --on-dark-muted: #c6d6ed;
   --on-dark-accent: #a0cdff;
-  --sans: "SUIT", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --sans: "Pretendard", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 1.5rem; }
